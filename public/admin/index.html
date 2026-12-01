@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Andnet Solutions</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Old+Standard+TT&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/assets/admin.css?v=4">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form class="login-card" id="login-form">
+    <img src="/favicon.svg" alt="" width="52" height="52">
+    <h1>Andnet admin</h1>
+    <p>Sign in to edit the website and read messages.</p>
+    <label class="f"><span>Username</span><input name="username" autocomplete="username" value="admin" required></label>
+    <label class="f"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="b b-primary b-block" type="submit">Sign in</button>
+    <p class="err" id="login-err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <a class="side-brand" href="/" target="_blank" rel="noopener"><img src="/favicon.svg" alt="" width="34" height="34"><span>Andnet admin</span></a>
+    <nav id="menu" aria-label="Admin sections"></nav>
+    <div class="side-foot">
+      <a class="b b-ghost-light b-block" href="/" target="_blank" rel="noopener">View website</a>
+      <button class="b b-text-light b-block" id="logout" type="button">Sign out</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">☰</button>
+      <h1 id="view-title">Overview</h1>
+      <div class="savebar" id="savebar" hidden>
+        <span>Unsaved changes</span>
+        <button class="b b-ghost" id="discard" type="button">Discard</button>
+        <button class="b b-primary" id="save" type="button">Save changes</button>
+      </div>
+    </header>
+    <div class="view" id="view" tabindex="-1"></div>
+  </div>
+</div>
+
+<dialog id="picker" class="picker">
+  <div class="picker-head"><h2 id="picker-title">Choose</h2><button class="b b-text" type="button" data-close>Close</button></div>
+  <div id="picker-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/admin/assets/admin.js?v=4"></script>
+</body>
+</html>

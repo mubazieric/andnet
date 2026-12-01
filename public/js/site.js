@@ -1,0 +1,101 @@
+(() => {
+  // Mobile menu
+  const btn = document.querySelector('[data-menu]');
+  const nav = document.getElementById('nav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    });
+    nav.addEventListener('click', (ev) => {
+      if (ev.target.closest('a')) { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }
+    });
+  }
+
+  // Product filters and search
+  const box = document.querySelector('[data-filters]');
+  if (box) {
+    const chips = [...box.querySelectorAll('.chip')];
+    const search = box.querySelector('[data-search]');
+    const cards = [...document.querySelectorAll('.product')];
+    const blocks = [...document.querySelectorAll('[data-block]')];
+    const empty = document.querySelector('[data-empty]');
+    let cat = 'all';
+    const apply = () => {
+      const q = (search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = (cat === 'all' || c.dataset.cat === cat) && (!q || c.dataset.name.includes(q));
+        c.hidden = !ok; if (ok) shown++;
+      });
+      blocks.forEach((b) => { b.hidden = !b.querySelector('.product:not([hidden])'); });
+      if (empty) empty.hidden = shown > 0;
+    };
+    chips.forEach((ch) => ch.addEventListener('click', () => {
+      cat = ch.dataset.cat;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === ch)));
+      apply();
+    }));
+    search?.addEventListener('input', apply);
+    const hash = location.hash.slice(1);
+    const pre = chips.find((c) => c.dataset.cat === hash);
+    if (pre) pre.click();
+  }
+
+  // Prefill contact form from ?product= or ?topic=
+  const form = document.querySelector('[data-contact]');
+  const params = new URLSearchParams(location.search);
+  if (form) {
+    const product = params.get('product');
+    const topic = params.get('topic');
+    const sel = form.querySelector('select[name="topic"]');
+    if (product) {
+      sel.value = 'Buying equipment';
+      form.elements.body.value = `I'd like a price for: ${product}\n\n`;
+    } else if (topic) {
+      const t = topic.toLowerCase();
+      sel.value = t.includes('cctv') ? 'CCTV cameras' : t.includes('internet') ? 'Internet installation' : t.includes('market') || t.includes('web') ? 'Website or social media' : sel.value;
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const status = form.querySelector('.form-status');
+      const name = form.elements.name.value.trim(), body = form.elements.body.value.trim(), phone = form.elements.phone.value.trim(), email = form.elements.email.value.trim();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      let msg = '';
+      if (!name) { form.elements.name.setAttribute('aria-invalid', 'true'); msg = 'Add your name.'; }
+      else if (!phone && !email) { form.elements.phone.setAttribute('aria-invalid', 'true'); msg = 'Add a phone number or email so we can reply.'; }
+      else if (!body) { form.elements.body.setAttribute('aria-invalid', 'true'); msg = 'Tell us what you need.'; }
+      if (msg) { status.className = 'form-status err'; status.textContent = msg; return; }
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true; submit.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Message not sent. Call us instead.');
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Message sent. We\u2019ll get back to you soon.';
+      } catch (err) {
+        status.className = 'form-status err'; status.textContent = err.message;
+      } finally {
+        submit.disabled = false; submit.textContent = 'Send message';
+      }
+    });
+  }
+
+  // Newsletter
+  document.querySelectorAll('[data-subscribe]').forEach((f) => {
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const status = f.parentElement.querySelector('.form-status');
+      try {
+        const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.elements.email.value }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Sign-up failed. Try again.');
+        f.reset(); status.className = 'form-status ok'; status.textContent = 'You\u2019re signed up.';
+      } catch (err) { status.className = 'form-status err'; status.textContent = err.message; }
+    });
+  });
+})();

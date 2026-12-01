@@ -1,0 +1,168 @@
+// Default site content, taken from the original Andnet Solutions website.
+// Everything here can be edited from the admin portal at /admin.
+
+const p = (id, name, category, description, icon, featured = false) => ({
+  id, name, category, description, icon, image: '', price: '', featured,
+});
+
+module.exports = {
+  brand: {
+    name: 'Andnet Solutions',
+    tagline: 'Solving problems, satisfying needs',
+    logo: '',
+    colors: {
+      navy: '#1B2C3C',
+      slate: '#2B4359',
+      signal: '#6083A3',
+      mist: '#B8C0CA',
+      ink: '#1B1B1B',
+      paper: '#F7F7F7',
+    },
+  },
+
+  seo: {
+    title: 'Andnet Solutions | Internet, CCTV & Security in Fort Portal',
+    description:
+      'Andnet Solutions connects homes and businesses in Fort Portal and Western Uganda: internet installation, CCTV cameras, security systems, wireless equipment and websites. Free site survey.',
+    ogImage: '',
+  },
+
+  hero: {
+    heading: 'Solving problems. Satisfying needs.',
+    subheading:
+      'Reliable internet, CCTV and security systems for homes and businesses in Fort Portal and across Western Uganda. We survey your site for free, install everything, and stay on call afterwards.',
+    primaryCta: 'Book a free site survey',
+    secondaryCta: 'Browse products',
+    nodes: ['Home', 'Office', 'School', 'Shop', 'Camera', 'Gate'],
+  },
+
+  promises: [
+    { icon: 'clipboard-list', title: 'Free site survey', text: 'We visit, measure signal and plan the setup before you spend anything.' },
+    { icon: 'life-buoy', title: 'Free after-installation support', text: 'Questions and fixes after we install your internet are on us.' },
+    { icon: 'wrench', title: 'Free CCTV maintenance', text: 'Your camera system stays checked, cleaned and recording.' },
+  ],
+
+  services: [
+    {
+      id: 'internet',
+      icon: 'radio-tower',
+      title: 'Internet services',
+      summary:
+        'Fast, stable internet for homes, offices, schools and hotels. We plan coverage around your building, install and configure the network, secure it, and keep it running.',
+      steps: [
+        'Free site survey',
+        'Planning',
+        'Internet installation',
+        'Internetworking',
+        'Internet configuration',
+        'Security and monitoring',
+        'Maintenance and troubleshooting',
+        'Free after-installation services',
+      ],
+      image: '',
+    },
+    {
+      id: 'cctv',
+      icon: 'cctv',
+      title: 'CCTV camera services',
+      summary:
+        'Camera systems designed for your property, from a single entrance to a full compound. We pick the right cameras, install and calibrate them, train your team and set up online viewing on your phone.',
+      steps: [
+        'Free site survey',
+        'System design',
+        'Camera selection',
+        'CCTV camera installation',
+        'Configuration and setup',
+        'System integration',
+        'Testing and calibration',
+        'Training',
+        'Online monitoring',
+        'Free maintenance and support',
+      ],
+      image: '',
+    },
+    {
+      id: 'marketing',
+      icon: 'megaphone',
+      title: 'Online marketing',
+      summary:
+        'Get your business found. We run social media pages, design websites and keep them updated so customers can reach you.',
+      steps: ['Social media marketing', 'Website design', 'Website development and management'],
+      image: '',
+    },
+  ],
+
+  productCategories: [
+    { id: 'wireless', name: 'Wireless networking', icon: 'wifi', intro: 'Equipment to bring strong Wi‑Fi to every room, building and compound.' },
+    { id: 'cctv', name: 'CCTV cameras', icon: 'cctv', intro: 'Cameras for every corner, light condition and distance.' },
+    { id: 'security', name: 'Security systems', icon: 'shield-check', intro: 'Control who comes in and know the moment something goes wrong.' },
+  ],
+
+  products: [
+    p('wireless-routers', 'Wireless routers', 'wireless', 'The heart of your home or office network. Shares your internet connection to phones, laptops and TVs over Wi‑Fi and cable.', 'router', true),
+    p('range-extenders', 'Wireless range extenders', 'wireless', 'Pushes Wi‑Fi into rooms and floors your router cannot reach, without running new cables.', 'wifi'),
+    p('access-points', 'Wireless access points', 'wireless', 'Business-grade Wi‑Fi for offices, schools, hotels and lodges where many people connect at once.', 'rss', true),
+    p('wireless-adapters', 'Wireless adapters', 'wireless', 'Adds Wi‑Fi to desktop computers and older devices through a USB or internal card.', 'cable'),
+    p('wireless-bridges', 'Wireless bridges', 'wireless', 'Links two buildings over the air, so a second office, store or house shares one internet line.', 'satellite-dish', true),
+    p('wifi-devices', 'Wi‑Fi enabled devices', 'wireless', 'Smart plugs, printers and other devices that join your network without cables.', 'monitor'),
+    p('wireless-cameras-net', 'Wireless cameras', 'wireless', 'Cameras that connect over Wi‑Fi, ideal where running cable is difficult.', 'webcam'),
+
+    p('dome-cameras', 'Dome cameras', 'cctv', 'Discreet ceiling cameras for shops, offices, reception areas and corridors. Hard to tamper with.', 'cctv', true),
+    p('bullet-cameras', 'Bullet cameras', 'cctv', 'Weatherproof outdoor cameras for gates, parking and perimeter walls, with long-range night vision.', 'cctv', true),
+    p('ptz-cameras', 'PTZ cameras', 'cctv', 'Pan, tilt and zoom remotely to follow movement across a large compound or car park.', 'scan-eye'),
+    p('box-cameras', 'Box cameras', 'cctv', 'Interchangeable lenses for specialised views such as counters, entrances and warehouses.', 'camera'),
+    p('360-cameras', '360° cameras', 'cctv', 'One fisheye camera covers a whole room, with no blind spots.', 'eye'),
+    p('wireless-cameras', 'Wireless cameras', 'cctv', 'Quick to install, no long cable runs. Good for homes and rented premises.', 'webcam'),
+    p('ip-cameras', 'IP cameras', 'cctv', 'High-definition network cameras you can view live on your phone from anywhere.', 'cctv', true),
+    p('thermal-cameras', 'Thermal cameras', 'cctv', 'Detect people and vehicles by heat, in total darkness, fog or smoke.', 'scan-eye'),
+    p('anpr-cameras', 'ANPR cameras', 'cctv', 'Automatic number-plate recognition for gates, car parks and fuel stations.', 'car'),
+    p('covert-cameras', 'Covert cameras', 'cctv', 'Concealed cameras for sensitive areas such as cash points and stores.', 'eye'),
+
+    p('surveillance', 'Surveillance camera systems', 'security', 'Complete recorded camera systems with storage and remote viewing.', 'cctv'),
+    p('access-control', 'Access control systems', 'security', 'Card, fingerprint and PIN entry so only the right people open the right doors.', 'fingerprint', true),
+    p('intrusion-detection', 'Intrusion detection systems', 'security', 'Motion sensors, door contacts and alarms that alert you the moment someone breaks in.', 'siren', true),
+    p('perimeter-security', 'Perimeter security', 'security', 'Protect fences, walls and gates with beams, sensors and electric fencing.', 'shield-alert'),
+    p('locks', 'Locks and locking systems', 'security', 'Heavy-duty mechanical, electronic and smart locks for doors, gates and stores.', 'lock-keyhole'),
+    p('security-lighting', 'Security lighting', 'security', 'Motion-activated and dusk-to-dawn lights that deter intruders and help cameras see.', 'lightbulb'),
+    p('safes', 'Safe and vault systems', 'security', 'Fire- and burglar-resistant safes for cash, documents and valuables.', 'vault'),
+    p('vehicle-security', 'Vehicle security products', 'security', 'Trackers, immobilisers and dashcams to protect cars, trucks and boda-bodas.', 'car'),
+    p('visitor-management', 'Visitor management systems', 'security', 'Register, badge and track visitors at schools, offices and gated premises.', 'id-card'),
+    p('emergency-comms', 'Emergency communication systems', 'security', 'Panic buttons, intercoms and alert systems so help is one press away.', 'phone-call'),
+  ],
+
+  about: {
+    heading: 'A local team you can call',
+    intro:
+      'Andnet Solutions is an internet and security company based on Rukidi III Street in Fort Portal. We install, configure and look after the networks and camera systems that keep homes and businesses in Western Uganda connected and safe.',
+    vision:
+      'To be the leading internet service provider in the industry, through innovative and reliable internet services, exceptional customer support and a strong commitment to our customers.',
+    values: ['Integrity', 'Respect', 'Teamwork', 'Innovation', 'Customer focus'],
+    image: '',
+  },
+
+  testimonials: [],
+
+  cta: {
+    heading: 'Not sure what you need?',
+    text: 'Tell us about your building and what you want to achieve. We will visit, survey it for free and recommend the right setup.',
+    button: 'Book a free site survey',
+  },
+
+  contact: {
+    address: 'Rukidi III Street',
+    city: 'Fort Portal City, Western Uganda',
+    phones: ['0777 607 141', '0705 196 159'],
+    email: 'andymwesi10@gmail.com',
+    whatsapp: '256777607141',
+    hours: '08:00 – 17:30',
+    mapQuery: 'Rukidi III Street, Fort Portal, Uganda',
+  },
+
+  newsletter: {
+    enabled: true,
+    heading: 'Get offers and tips',
+    text: 'Get 10% off your first purchase when you sign up for our newsletter.',
+  },
+
+  social: { facebook: '', instagram: '', x: '', tiktok: '', linkedin: '', youtube: '' },
+};

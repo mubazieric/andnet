@@ -1,0 +1,86 @@
+# Andnet Solutions website
+
+Website and admin portal for **Andnet Solutions**, Fort Portal: internet installation, CCTV and security systems, wireless equipment and online marketing.
+
+- **Public site:** homepage, products catalogue (`/products`) with filters and search, contact form, WhatsApp buttons, Google map.
+- **Admin portal:** `/admin`. Edit products, services, text, contact details, logo and colours; read contact messages; manage newsletter subscribers and images.
+
+Built with Node.js and Express. Pages are rendered on the server (fast and good for Google). No build step.
+
+## Run it on your computer
+
+```bash
+npm install
+ADMIN_PASSWORD=choose-a-password npm start
+```
+
+Open http://localhost:3000 and http://localhost:3000/admin (username `admin`).
+Without a database, data is saved in the `storage/` folder.
+
+## Put it on GitHub
+
+```bash
+git init
+git add .
+git commit -m "Andnet Solutions website with admin portal"
+git branch -M main
+git remote add origin https://github.com/mubazieric/andnet.git
+git push -u origin main
+```
+
+## Deploy on Railway
+
+1. In Railway, create a **New Project → Deploy from GitHub repo** and pick `mubazieric/andnet`.
+2. In the same project, click **New → Database → PostgreSQL**.
+   Without a database, every redeploy wipes edits, messages and uploaded images.
+3. Open the website service → **Variables** and add:
+
+   | Variable | Value |
+   |---|---|
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (reference to the database) |
+   | `ADMIN_PASSWORD` | A strong password for the admin portal |
+   | `SESSION_SECRET` | Any long random string (40+ characters) |
+   | `ADMIN_USERNAME` | Optional. Defaults to `admin` |
+
+4. Open **Settings → Networking → Generate Domain** to get a public link, or add a custom domain such as `andnetsolutions.com` and follow Railway's DNS instructions.
+5. Visit `/admin`, sign in and check **Overview**. The storage note disappears once the database is connected.
+
+Tables are created automatically on first start. Health check: `/healthz`.
+
+## Using the admin portal
+
+| To do this | Go to |
+|---|---|
+| Add a product, photo or price | Products → Add product |
+| Show a product on the homepage | Products → tick "Show on homepage" |
+| Change phone, WhatsApp, email, hours, map | Contact details |
+| Add a real customer review | Customer reviews (section appears once one exists) |
+| Upload a logo or change theme colours | Brand & colours |
+| Change the homepage headline | Homepage top |
+| Read and reply to enquiries | Messages (Call, WhatsApp or Email buttons) |
+| Change the admin password | Password |
+
+Press **Save changes** (or Ctrl/Cmd + S) to publish. **Discard** undoes everything since the last save.
+
+## Security
+
+- Admin sessions are signed, HTTP-only cookies that expire after 12 hours.
+- Login and form submissions are rate-limited. The contact form has a spam trap.
+- All content is escaped before it appears on the page.
+- Uploads accept images only, up to 5 MB each.
+- A password changed in the portal is stored as a scrypt hash and replaces `ADMIN_PASSWORD`.
+
+## Project layout
+
+```
+server.js            Routes, public API and admin API
+lib/render.js        Public page templates
+lib/store.js         PostgreSQL storage (falls back to local files)
+lib/auth.js          Admin login
+lib/icons.js         Inline Lucide icons
+data/seed.js         Original content: services, 27 products, contact details
+public/css, js       Public site styles and script
+public/admin/        Admin portal
+```
+
+Icons: [Lucide](https://lucide.dev) (ISC licence). Fonts: Karla and Old Standard TT from Google Fonts, matching the original site.
