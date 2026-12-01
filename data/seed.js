@@ -1,9 +1,21 @@
 // Default site content, taken from the original Andnet Solutions website.
 // Everything here can be edited from the admin portal at /admin.
 
-const p = (id, name, category, description, icon, featured = false) => ({
-  id, name, category, description, icon, image: '', price: '', featured,
+const p = (id, name, category, description, icon, featured = false, image = '') => ({
+  id, name, category, description, icon, image, price: '', featured,
 });
+
+// Illustrative product photos. Replace with real product photos from /admin.
+const IMG = {
+  router: '/images/products/wireless-router.webp',
+  wifi: '/images/products/wireless-ap.webp',
+  bridge: '/images/products/wireless-bridge.webp',
+  dome: '/images/products/cctv-dome.webp',
+  bullet: '/images/products/cctv-bullet.webp',
+  ip: '/images/products/cctv-ip.webp',
+  access: '/images/products/security-access.webp',
+  intrusion: '/images/products/security-intrusion.webp',
+};
 
 module.exports = {
   brand: {
@@ -99,35 +111,35 @@ module.exports = {
   ],
 
   products: [
-    p('wireless-routers', 'Wireless routers', 'wireless', 'The heart of your home or office network. Shares your internet connection to phones, laptops and TVs over Wi‑Fi and cable.', 'router', true),
-    p('range-extenders', 'Wireless range extenders', 'wireless', 'Pushes Wi‑Fi into rooms and floors your router cannot reach, without running new cables.', 'wifi'),
-    p('access-points', 'Wireless access points', 'wireless', 'Business-grade Wi‑Fi for offices, schools, hotels and lodges where many people connect at once.', 'rss', true),
-    p('wireless-adapters', 'Wireless adapters', 'wireless', 'Adds Wi‑Fi to desktop computers and older devices through a USB or internal card.', 'cable'),
-    p('wireless-bridges', 'Wireless bridges', 'wireless', 'Links two buildings over the air, so a second office, store or house shares one internet line.', 'satellite-dish', true),
-    p('wifi-devices', 'Wi‑Fi enabled devices', 'wireless', 'Smart plugs, printers and other devices that join your network without cables.', 'monitor'),
-    p('wireless-cameras-net', 'Wireless cameras', 'wireless', 'Cameras that connect over Wi‑Fi, ideal where running cable is difficult.', 'webcam'),
+    p('wireless-routers', 'Wireless routers', 'wireless', 'The heart of your home or office network. Shares your internet connection to phones, laptops and TVs over Wi‑Fi and cable.', 'router', true, IMG.router),
+    p('range-extenders', 'Wireless range extenders', 'wireless', 'Pushes Wi‑Fi into rooms and floors your router cannot reach, without running new cables.', 'wifi', false, IMG.wifi),
+    p('access-points', 'Wireless access points', 'wireless', 'Business-grade Wi‑Fi for offices, schools, hotels and lodges where many people connect at once.', 'rss', true, IMG.wifi),
+    p('wireless-adapters', 'Wireless adapters', 'wireless', 'Adds Wi‑Fi to desktop computers and older devices through a USB or internal card.', 'cable', false, IMG.wifi),
+    p('wireless-bridges', 'Wireless bridges', 'wireless', 'Links two buildings over the air, so a second office, store or house shares one internet line.', 'satellite-dish', true, IMG.bridge),
+    p('wifi-devices', 'Wi‑Fi enabled devices', 'wireless', 'Smart plugs, printers and other devices that join your network without cables.', 'monitor', false, IMG.wifi),
+    p('wireless-cameras-net', 'Wireless cameras', 'wireless', 'Cameras that connect over Wi‑Fi, ideal where running cable is difficult.', 'webcam', false, IMG.bullet),
 
-    p('dome-cameras', 'Dome cameras', 'cctv', 'Discreet ceiling cameras for shops, offices, reception areas and corridors. Hard to tamper with.', 'cctv', true),
-    p('bullet-cameras', 'Bullet cameras', 'cctv', 'Weatherproof outdoor cameras for gates, parking and perimeter walls, with long-range night vision.', 'cctv', true),
-    p('ptz-cameras', 'PTZ cameras', 'cctv', 'Pan, tilt and zoom remotely to follow movement across a large compound or car park.', 'scan-eye'),
-    p('box-cameras', 'Box cameras', 'cctv', 'Interchangeable lenses for specialised views such as counters, entrances and warehouses.', 'camera'),
-    p('360-cameras', '360° cameras', 'cctv', 'One fisheye camera covers a whole room, with no blind spots.', 'eye'),
-    p('wireless-cameras', 'Wireless cameras', 'cctv', 'Quick to install, no long cable runs. Good for homes and rented premises.', 'webcam'),
-    p('ip-cameras', 'IP cameras', 'cctv', 'High-definition network cameras you can view live on your phone from anywhere.', 'cctv', true),
-    p('thermal-cameras', 'Thermal cameras', 'cctv', 'Detect people and vehicles by heat, in total darkness, fog or smoke.', 'scan-eye'),
-    p('anpr-cameras', 'ANPR cameras', 'cctv', 'Automatic number-plate recognition for gates, car parks and fuel stations.', 'car'),
-    p('covert-cameras', 'Covert cameras', 'cctv', 'Concealed cameras for sensitive areas such as cash points and stores.', 'eye'),
+    p('dome-cameras', 'Dome cameras', 'cctv', 'Discreet ceiling cameras for shops, offices, reception areas and corridors. Hard to tamper with.', 'cctv', true, IMG.dome),
+    p('bullet-cameras', 'Bullet cameras', 'cctv', 'Weatherproof outdoor cameras for gates, parking and perimeter walls, with long-range night vision.', 'cctv', true, IMG.bullet),
+    p('ptz-cameras', 'PTZ cameras', 'cctv', 'Pan, tilt and zoom remotely to follow movement across a large compound or car park.', 'scan-eye', false, IMG.bullet),
+    p('box-cameras', 'Box cameras', 'cctv', 'Interchangeable lenses for specialised views such as counters, entrances and warehouses.', 'camera', false, IMG.ip),
+    p('360-cameras', '360° cameras', 'cctv', 'One fisheye camera covers a whole room, with no blind spots.', 'eye', false, IMG.dome),
+    p('wireless-cameras', 'Wireless cameras', 'cctv', 'Quick to install, no long cable runs. Good for homes and rented premises.', 'webcam', false, IMG.bullet),
+    p('ip-cameras', 'IP cameras', 'cctv', 'High-definition network cameras you can view live on your phone from anywhere.', 'cctv', true, IMG.ip),
+    p('thermal-cameras', 'Thermal cameras', 'cctv', 'Detect people and vehicles by heat, in total darkness, fog or smoke.', 'scan-eye', false, IMG.ip),
+    p('anpr-cameras', 'ANPR cameras', 'cctv', 'Automatic number-plate recognition for gates, car parks and fuel stations.', 'car', false, IMG.bullet),
+    p('covert-cameras', 'Covert cameras', 'cctv', 'Concealed cameras for sensitive areas such as cash points and stores.', 'eye', false, IMG.dome),
 
-    p('surveillance', 'Surveillance camera systems', 'security', 'Complete recorded camera systems with storage and remote viewing.', 'cctv'),
-    p('access-control', 'Access control systems', 'security', 'Card, fingerprint and PIN entry so only the right people open the right doors.', 'fingerprint', true),
-    p('intrusion-detection', 'Intrusion detection systems', 'security', 'Motion sensors, door contacts and alarms that alert you the moment someone breaks in.', 'siren', true),
-    p('perimeter-security', 'Perimeter security', 'security', 'Protect fences, walls and gates with beams, sensors and electric fencing.', 'shield-alert'),
-    p('locks', 'Locks and locking systems', 'security', 'Heavy-duty mechanical, electronic and smart locks for doors, gates and stores.', 'lock-keyhole'),
-    p('security-lighting', 'Security lighting', 'security', 'Motion-activated and dusk-to-dawn lights that deter intruders and help cameras see.', 'lightbulb'),
-    p('safes', 'Safe and vault systems', 'security', 'Fire- and burglar-resistant safes for cash, documents and valuables.', 'vault'),
-    p('vehicle-security', 'Vehicle security products', 'security', 'Trackers, immobilisers and dashcams to protect cars, trucks and boda-bodas.', 'car'),
-    p('visitor-management', 'Visitor management systems', 'security', 'Register, badge and track visitors at schools, offices and gated premises.', 'id-card'),
-    p('emergency-comms', 'Emergency communication systems', 'security', 'Panic buttons, intercoms and alert systems so help is one press away.', 'phone-call'),
+    p('surveillance', 'Surveillance camera systems', 'security', 'Complete recorded camera systems with storage and remote viewing.', 'cctv', false, IMG.ip),
+    p('access-control', 'Access control systems', 'security', 'Card, fingerprint and PIN entry so only the right people open the right doors.', 'fingerprint', true, IMG.access),
+    p('intrusion-detection', 'Intrusion detection systems', 'security', 'Motion sensors, door contacts and alarms that alert you the moment someone breaks in.', 'siren', true, IMG.intrusion),
+    p('perimeter-security', 'Perimeter security', 'security', 'Protect fences, walls and gates with beams, sensors and electric fencing.', 'shield-alert', false, IMG.intrusion),
+    p('locks', 'Locks and locking systems', 'security', 'Heavy-duty mechanical, electronic and smart locks for doors, gates and stores.', 'lock-keyhole', false, IMG.access),
+    p('security-lighting', 'Security lighting', 'security', 'Motion-activated and dusk-to-dawn lights that deter intruders and help cameras see.', 'lightbulb', false, IMG.intrusion),
+    p('safes', 'Safe and vault systems', 'security', 'Fire- and burglar-resistant safes for cash, documents and valuables.', 'vault', false, IMG.access),
+    p('vehicle-security', 'Vehicle security products', 'security', 'Trackers, immobilisers and dashcams to protect cars, trucks and boda-bodas.', 'car', false, IMG.intrusion),
+    p('visitor-management', 'Visitor management systems', 'security', 'Register, badge and track visitors at schools, offices and gated premises.', 'id-card', false, IMG.access),
+    p('emergency-comms', 'Emergency communication systems', 'security', 'Panic buttons, intercoms and alert systems so help is one press away.', 'phone-call', false, IMG.intrusion),
   ],
 
   about: {

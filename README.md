@@ -90,8 +90,10 @@ Icons: [Lucide](https://lucide.dev) (ISC licence). Fonts: Karla and Old Standard
 The public design includes locally hosted, optimised illustrative photography
 from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash
 License). Images are illustrative, not photographs of Andnet staff or specific
-products. The admin portal can replace service, product and about images with
-the business's own photographs.
+products. All 27 catalogue products have a relevant category photo by default;
+the eight featured products have individual photo files in
+`public/images/products/`. The admin portal can replace any image with the
+business's own photographs.
 
 | Asset | Source |
 |---|---|
