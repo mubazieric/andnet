@@ -84,3 +84,21 @@ public/admin/        Admin portal
 ```
 
 Icons: [Lucide](https://lucide.dev) (ISC licence). Fonts: Karla and Old Standard TT from Google Fonts, matching the original site.
+
+## Visual assets
+
+The public design includes locally hosted, optimised illustrative photography
+from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash
+License). Images are illustrative, not photographs of Andnet staff or specific
+products. The admin portal can replace service, product and about images with
+the business's own photographs.
+
+| Asset | Source |
+|---|---|
+| `hero-network.webp` | [Unsplash image](https://images.unsplash.com/photo-1522071820081-009f0129c71c) |
+| `internet.webp` | [Unsplash image](https://images.unsplash.com/photo-1544197150-b99a580bb7a8) |
+| `security.webp`, `access.webp` | [Unsplash image](https://images.unsplash.com/photo-1557597774-9d273605dfa9) |
+| `camera.webp` | [Ennio Dybeli](https://unsplash.com/photos/three-white-cctv-camera-on-building-wall-KDdNjUQwzSw) |
+| `wireless.webp` | [Unsplash image](https://images.unsplash.com/photo-1518770660439-4636190af475) |
+| `marketing.webp` | [Unsplash image](https://images.unsplash.com/photo-1498050108023-c5249f4df085) |
+| `about.webp`, `laptop.webp` | [Unsplash image](https://images.unsplash.com/photo-1519389950473-47ba0277781c) |

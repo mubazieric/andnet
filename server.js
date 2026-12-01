@@ -46,6 +46,7 @@ const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u0
 const pub = path.join(__dirname, 'public');
 app.use('/css', express.static(path.join(pub, 'css'), { maxAge: '7d' }));
 app.use('/js', express.static(path.join(pub, 'js'), { maxAge: '7d' }));
+app.use('/images', express.static(path.join(pub, 'images'), { maxAge: '7d' }));
 app.use('/admin/assets', express.static(path.join(pub, 'admin'), { maxAge: '1h' }));
 app.get('/favicon.svg', (req, res) => res.sendFile(path.join(pub, 'favicon.svg'), { maxAge: '7d' }));
 app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /admin\nDisallow: /api/\n'));

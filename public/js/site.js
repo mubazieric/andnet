@@ -1,4 +1,19 @@
 (() => {
+  // Reveal only when supported and requested; a no-JS visitor still sees all content.
+  if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const targets = [...document.querySelectorAll('[data-reveal]')];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px 60px 0px', threshold: .08 });
+    targets.forEach((el) => observer.observe(el));
+    document.documentElement.classList.add('has-motion');
+  }
+
   // Mobile menu
   const btn = document.querySelector('[data-menu]');
   const nav = document.getElementById('nav');

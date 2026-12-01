@@ -11,12 +11,12 @@ module.exports = {
     tagline: 'Solving problems, satisfying needs',
     logo: '',
     colors: {
-      navy: '#1B2C3C',
-      slate: '#2B4359',
-      signal: '#6083A3',
-      mist: '#B8C0CA',
-      ink: '#1B1B1B',
-      paper: '#F7F7F7',
+       navy: '#14586B',
+       slate: '#247588',
+       signal: '#EF694C',
+       mist: '#D7E8E5',
+       ink: '#183641',
+       paper: '#F7FAF3',
     },
   },
 
