@@ -40,7 +40,7 @@ module.exports = {
   brand: {
     name: 'Andnet Solutions',
     tagline: 'Solving problems, satisfying needs',
-    logo: '/images/andnet-logo.svg',
+    logo: '/images/andnet-client-logo.webp',
     colors: {
        navy: '#14586B',
        slate: '#247588',
@@ -52,16 +52,16 @@ module.exports = {
   },
 
   seo: {
-    title: 'Andnet Solutions | Internet, CCTV & Security in Fort Portal',
+    title: 'Andnet Solutions | Internet, CCTV & Solar in Fort Portal',
     description:
-      'Andnet Solutions connects homes and businesses in Fort Portal and Western Uganda: internet installation, CCTV cameras, security systems, wireless equipment and websites. Free site survey.',
+      'Andnet Solutions connects and powers homes and businesses in Fort Portal and Western Uganda: internet installation, CCTV cameras, solar systems, security equipment and websites. Free site survey.',
     ogImage: '',
   },
 
   hero: {
     heading: 'Solving problems. Satisfying needs.',
     subheading:
-      'Reliable internet, CCTV and security systems for homes and businesses. We survey your site for free, install everything, and stay on call afterwards.',
+      'Internet that connects. CCTV that protects. Solar that powers your day. Practical installations and support for homes and businesses, starting with a free site survey.',
     primaryCta: 'Book a free site survey',
     secondaryCta: 'Browse products',
     nodes: ['Home', 'Office', 'School', 'Shop', 'Camera', 'Gate'],
@@ -111,6 +111,22 @@ module.exports = {
         'Free maintenance and support',
       ],
       image: '',
+    },
+    {
+      id: 'solar',
+      icon: 'sun',
+      title: 'Solar solutions',
+      summary:
+        'Power your home or business with solar. We help you plan a system around your everyday energy needs, including keeping your CCTV and internet equipment running when mains power is unavailable.',
+      steps: [
+        'Free site survey',
+        'Energy needs assessment',
+        'System planning and equipment selection',
+        'Solar installation and configuration',
+        'System testing and handover',
+        'Maintenance and support',
+      ],
+      image: '/images/solar.webp',
     },
     {
       id: 'marketing',
@@ -164,7 +180,7 @@ module.exports = {
   about: {
     heading: 'A team you can call',
     intro:
-      'Andnet Solutions installs, configures and looks after the networks and camera systems that keep homes and businesses connected and safe.',
+      'Andnet Solutions installs, configures and looks after internet, CCTV and solar systems that keep homes and businesses connected, protected and powered.',
     vision:
       'To be the leading internet service provider in the industry, through innovative and reliable internet services, exceptional customer support and a strong commitment to our customers.',
     values: ['Integrity', 'Respect', 'Teamwork', 'Innovation', 'Customer focus'],
@@ -184,7 +200,7 @@ module.exports = {
     city: 'Fort Portal City, Western Uganda',
     phones: ['0777 607 141', '0705 196 159'],
     email: 'andymwesi10@gmail.com',
-    whatsapp: '256777607141',
+    whatsapp: '256705196159',
     hours: '08:00 – 17:30',
     mapQuery: 'Rukidi III Street, Fort Portal, Uganda',
   },

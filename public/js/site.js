@@ -70,7 +70,7 @@
       form.elements.body.value = `I'd like a price for: ${product}\n\n`;
     } else if (topic) {
       const t = topic.toLowerCase();
-      sel.value = t.includes('cctv') ? 'CCTV cameras' : t.includes('internet') ? 'Internet installation' : t.includes('market') || t.includes('web') ? 'Website or social media' : sel.value;
+      sel.value = t.includes('cctv') ? 'CCTV cameras' : t.includes('solar') ? 'Solar installation' : t.includes('internet') ? 'Internet installation' : t.includes('market') || t.includes('web') ? 'Website or social media' : sel.value;
     }
 
     form.addEventListener('submit', async (ev) => {

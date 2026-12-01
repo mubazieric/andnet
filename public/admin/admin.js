@@ -185,7 +185,7 @@
         newItem: () => ({ id: 'category-' + Date.now().toString(36), name: 'New category', icon: 'package', intro: '' }),
         fields: [{ key: 'name', label: 'Category name' }, { key: 'intro', label: 'One-line description', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'id', label: 'Link name', help: 'Used in the web address, e.g. /products#cctv. Lowercase letters and dashes only. Changing it unlinks products in this category.' }] }] },
     ] },
-    { id: 'services', label: 'Services', icon: 'briefcase', intro: 'The three service sections on the homepage, with the steps of how you work.', cards: [
+    { id: 'services', label: 'Services', icon: 'briefcase', intro: 'The service sections on the homepage, with the steps of how you work.', cards: [
       { fields: [{ key: 'services', type: 'list', label: 'Services', addLabel: 'Add service', title: (s) => s.title, thumb: (s) => h('span', { class: 'thumb' }, ico(s.icon || 'check')),
         newItem: () => ({ id: 'service-' + Date.now().toString(36), icon: 'check', title: 'New service', summary: '', steps: [], image: '' }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'steps', label: 'Steps or offers', type: 'strings', addLabel: 'Add step', help: 'Steps containing the word "Free" get a Free tag.' }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
@@ -221,7 +221,7 @@
     { id: 'contact', label: 'Contact details', icon: 'phone', intro: 'Shown in the contact section, footer and on WhatsApp buttons.', cards: [
       { fields: [
         { key: 'contact.phones', label: 'Phone numbers', type: 'strings', addLabel: 'Add number', help: 'The first number appears in the top menu.' },
-        { key: 'contact.whatsapp', label: 'WhatsApp number', help: 'With country code, digits only, e.g. 256777607141.' },
+         { key: 'contact.whatsapp', label: 'WhatsApp number', help: 'With country code, digits only, e.g. 256705196159.' },
         { key: 'contact.email', label: 'Email' },
         { key: 'contact.address', label: 'Street address' },
         { key: 'contact.city', label: 'Town and region' },

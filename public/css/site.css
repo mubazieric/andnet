@@ -8,7 +8,7 @@
   --serif: "Old Standard TT", Georgia, "Times New Roman", serif;
   --sans: Karla, "Segoe UI", system-ui, -apple-system, sans-serif;
   --wrap: 1180px;
-  --header-h: 72px;
+  --header-h: 88px;
   --r-sm: 4px;
   --r-md: 10px;
 }
@@ -57,8 +57,8 @@ p { margin: 0 0 1em; }
 .mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--signal); color: var(--white); }
 .mark .icon { width: 22px; height: 22px; }
 .wordmark { font: 700 1.2rem/1 var(--sans); letter-spacing: .01em; }
-.logo-img { height: 40px; width: auto; }
-.logo-img-light { height: 44px; }
+.logo-img { height: 72px; width: auto; max-width: 180px; object-fit: contain; background: #fff; border-radius: 5px; padding: 3px; }
+.logo-img-light { height: 110px; padding: 8px; }
 .nav { display: flex; align-items: center; gap: .35rem; }
 .nav a { color: color-mix(in srgb, var(--white) 86%, var(--mist)); text-decoration: none; font-weight: 600; font-size: .98rem; padding: .5rem .7rem; border-radius: var(--r-sm); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--white); background: color-mix(in srgb, var(--white) 9%, transparent); }
@@ -208,6 +208,9 @@ p { margin: 0 0 1em; }
 .contact-list span { display: block; font-size: .85rem; color: var(--mist); font-weight: 600; }
 .contact-list a { color: var(--white); font-weight: 600; }
 .contact-side { display: grid; gap: 1rem; }
+.contact .eyebrow { color: var(--lime); }
+.service.service-solar { background: linear-gradient(135deg, #fff7df, #f4f9df); }
+.service-solar .service-photo-badge { background: #ffdf7e; color: var(--navy); }
 .contact .newsletter { background: color-mix(in srgb, var(--navy) 86%, #000); border: 1px solid color-mix(in srgb, var(--mist) 25%, transparent); border-radius: var(--r-md); padding: 1.4rem; }
 .contact .newsletter h4 { color: var(--white); margin-bottom: .25rem; }
 .contact .newsletter > p:not(.form-status) { color: var(--mist); margin: 0; }
