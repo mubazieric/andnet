@@ -40,7 +40,7 @@ module.exports = {
   brand: {
     name: 'Andnet Solutions',
     tagline: 'Solving problems, satisfying needs',
-    logo: '',
+    logo: '/images/andnet-logo.svg',
     colors: {
        navy: '#14586B',
        slate: '#247588',

@@ -94,8 +94,12 @@ products. All 27 catalogue products have their own unique, relevant photo in
 `public/images/products/`; no image is reused between products. The admin portal
 can replace any image with the business's own photographs.
 
+The Andnet wordmark, light wordmark and favicon are original vector artwork
+created for this project in `public/images/` and `public/favicon.svg`.
+
 | Asset | Source |
 |---|---|
+| `andnet-logo.svg`, `andnet-logo-light.svg`, `favicon.svg` | Original vector artwork |
 | `hero-network.webp` | [Unsplash image](https://images.unsplash.com/photo-1522071820081-009f0129c71c) |
 | `internet.webp` | [Unsplash image](https://images.unsplash.com/photo-1544197150-b99a580bb7a8) |
 | `security.webp`, `access.webp` | [Unsplash image](https://images.unsplash.com/photo-1557597774-9d273605dfa9) |

@@ -57,7 +57,8 @@ p { margin: 0 0 1em; }
 .mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--signal); color: var(--white); }
 .mark .icon { width: 22px; height: 22px; }
 .wordmark { font: 700 1.2rem/1 var(--sans); letter-spacing: .01em; }
-.logo-img { height: 44px; width: auto; }
+.logo-img { height: 40px; width: auto; }
+.logo-img-light { height: 44px; }
 .nav { display: flex; align-items: center; gap: .35rem; }
 .nav a { color: color-mix(in srgb, var(--white) 86%, var(--mist)); text-decoration: none; font-weight: 600; font-size: .98rem; padding: .5rem .7rem; border-radius: var(--r-sm); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--white); background: color-mix(in srgb, var(--white) 9%, transparent); }
