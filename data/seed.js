@@ -61,7 +61,7 @@ module.exports = {
   hero: {
     heading: 'Solving problems. Satisfying needs.',
     subheading:
-      'Reliable internet, CCTV and security systems for homes and businesses in Fort Portal and across Western Uganda. We survey your site for free, install everything, and stay on call afterwards.',
+      'Reliable internet, CCTV and security systems for homes and businesses. We survey your site for free, install everything, and stay on call afterwards.',
     primaryCta: 'Book a free site survey',
     secondaryCta: 'Browse products',
     nodes: ['Home', 'Office', 'School', 'Shop', 'Camera', 'Gate'],
@@ -162,9 +162,9 @@ module.exports = {
   ],
 
   about: {
-    heading: 'A local team you can call',
+    heading: 'A team you can call',
     intro:
-      'Andnet Solutions is an internet and security company based on Rukidi III Street in Fort Portal. We install, configure and look after the networks and camera systems that keep homes and businesses in Western Uganda connected and safe.',
+      'Andnet Solutions installs, configures and looks after the networks and camera systems that keep homes and businesses connected and safe.',
     vision:
       'To be the leading internet service provider in the industry, through innovative and reliable internet services, exceptional customer support and a strong commitment to our customers.',
     values: ['Integrity', 'Respect', 'Teamwork', 'Innovation', 'Customer focus'],
