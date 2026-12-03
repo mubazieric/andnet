@@ -234,7 +234,7 @@
       { fields: [
         { key: 'brand.name', label: 'Business name' },
         { key: 'brand.tagline', label: 'Tagline', help: 'Shown in the footer.' },
-        { key: 'brand.logo', label: 'Logo', type: 'image', help: 'Optional. A wide PNG or SVG with a transparent background, light enough to read on dark navy. Without a logo, the tower mark and business name are shown.' },
+        { key: 'brand.logo', label: 'Logo', type: 'image', help: 'Upload a replacement logo for the public website. Without an upload, the supplied Andnet logo is shown.' },
       ] },
       { title: 'Theme colours', help: 'Taken from your original website. Changes apply everywhere on the site.', colors: true, fields: [
         { key: 'brand.colors.navy', label: 'Navy (header, hero, buttons)', type: 'color' },

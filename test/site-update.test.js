@@ -2,6 +2,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { seed, updatedContent } = require('../lib/store');
 const render = require('../lib/render');
+const fs = require('node:fs');
+const path = require('node:path');
+
+test('admin login and dashboard use the same supplied logo and favicon as the public site', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../public/admin/index.html'), 'utf8');
+  assert.equal((html.match(/src="\/images\/andnet-client-logo\.webp\?v=12"/g) || []).length, 2);
+  assert.ok(html.includes('/images/andnet-icon.png?v=12'));
+  assert.ok(!html.includes('/favicon.svg'));
+});
 
 test('homepage includes solar and the client logo; all WhatsApp links use the new number', () => {
   for (const html of [render.home(seed), render.products(seed)]) {
