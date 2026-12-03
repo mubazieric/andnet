@@ -100,6 +100,7 @@ supplied artwork are in `public/images/andnet-client-logo.webp` and
 
 | Asset | Source |
 |---|---|
+| `solar-system-diagram.webp`, `internet-connections-diagram.webp`, `cctv-remote-access-diagram.webp` | Client-supplied installation diagrams; illustrative only |
 | `andnet-client-logo.webp`, `andnet-icon.png` | Client-supplied Andnet logo |
 | `solar.webp` | [Unsplash solar image](https://images.unsplash.com/photo-1509391366360-2e959784a276) |
 | `andnet-logo.svg`, `andnet-logo-light.svg`, `favicon.svg` | Original vector artwork |

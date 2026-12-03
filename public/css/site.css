@@ -8,7 +8,7 @@
   --serif: "Old Standard TT", Georgia, "Times New Roman", serif;
   --sans: Karla, "Segoe UI", system-ui, -apple-system, sans-serif;
   --wrap: 1180px;
-  --header-h: 88px;
+  --header-h: 112px;
   --r-sm: 4px;
   --r-md: 10px;
 }
@@ -57,8 +57,8 @@ p { margin: 0 0 1em; }
 .mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--signal); color: var(--white); }
 .mark .icon { width: 22px; height: 22px; }
 .wordmark { font: 700 1.2rem/1 var(--sans); letter-spacing: .01em; }
-.logo-img { height: 72px; width: auto; max-width: 180px; object-fit: contain; background: #fff; border-radius: 5px; padding: 3px; }
-.logo-img-light { height: 110px; padding: 8px; }
+.logo-img { height: 96px; width: auto; max-width: 180px; object-fit: contain; background: #fff; border-radius: 8px; padding: 5px; }
+.logo-img-light { height: 150px; padding: 10px; }
 .nav { display: flex; align-items: center; gap: .35rem; }
 .nav a { color: color-mix(in srgb, var(--white) 86%, var(--mist)); text-decoration: none; font-weight: 600; font-size: .98rem; padding: .5rem .7rem; border-radius: var(--r-sm); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--white); background: color-mix(in srgb, var(--white) 9%, transparent); }
@@ -540,4 +540,45 @@ h1, h2 { font-family: "Karla", "Segoe UI", sans-serif; font-weight: 700; letter-
 @media (prefers-reduced-motion: reduce) {
   .hero-copy, .hero-visual, .hero-photo img, .floating-card, .hero-blob, .hero-thumb, .hero-ticker-track, .hero-scroll .icon, .wa-float { animation: none; }
   .btn, .product, .cat-card img, .service-photo img { transition: none; }
+}
+
+/* Client identity and installation explainers */
+.hero:has(.hero-brand-visual) h1 { font-size: clamp(3rem, 4.8vw, 4.8rem); max-width: 14ch; }
+.hero-brand-panel { inset: 0 2% 4%; background: #fff; border-radius: 32px; transform: none; border: 8px solid #fff; }
+.hero-brand-panel::after { display: none; }
+.hero-brand-panel .logo-img { width: 100%; height: 100%; max-width: none; object-fit: contain; padding: 20px; border-radius: 0; transform: none; animation: none; }
+.hero-brand-visual .hero-thumb, .hero-brand-visual .hero-stamp { display: none; }
+.hero-brand-visual .floating-card-one { top: 4%; left: -6%; }
+.hero-brand-visual .floating-card-two { bottom: -1%; right: -2%; }
+.about-brand-badge { background: #fff; width: 150px; height: 170px; padding: 10px; border-radius: 18px; }
+.about-brand-badge .logo-img { width: 100%; height: 100%; padding: 0; }
+.service-head:has(.service-explanation) { position: static; }
+.service-explanation { margin: 1.5rem 0; }
+.service-explanation h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); max-width: 30ch; }
+.service-explanation dl { display: grid; gap: .8rem; margin: 1rem 0; }
+.service-explanation dl > div { padding: .9rem 1.1rem; background: rgba(255,255,255,.8); border: 1px solid var(--line); border-left: 4px solid var(--slate); border-radius: 10px; }
+.service-solar .service-explanation dl > div { border-left-color: #d99d12; }
+.service-explanation dt { color: var(--navy); font-weight: 700; }
+.service-explanation dd { margin: .25rem 0 0; font-size: .98rem; line-height: 1.55; }
+.diagram-note { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+.service-diagram { margin: 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.service-diagram > a { display: block; border-radius: 12px; overflow: hidden; }
+.service-diagram img { width: 100%; height: auto; object-fit: contain; }
+.service-diagram figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1rem .25rem .25rem; color: var(--navy); font-weight: 700; font-size: .9rem; }
+.service-diagram figcaption > .icon { width: 20px; height: 20px; }
+.service-diagram figcaption a { display: inline-flex; align-items: center; gap: .3rem; margin-left: auto; font-weight: 600; }
+.service-diagram figcaption a .icon { width: 1em; height: 1em; }
+@media (max-width: 900px) {
+  :root { --header-h: 96px; }
+  .site-header .logo-img { height: 80px; }
+  .hero-brand-visual { width: min(100%, 560px); height: 580px; }
+}
+@media (max-width: 560px) {
+  .hero-brand-visual { height: 440px; }
+  .hero-brand-panel { inset: 0 2% 5%; border-radius: 24px; }
+  .hero-brand-panel .logo-img { padding: 12px; }
+  .hero-brand-visual .floating-card-one { left: 0; top: 1%; }
+  .hero-brand-visual .floating-card-two { right: 0; bottom: -1%; }
+  .about-brand-badge { width: 110px; height: 125px; }
+  .service-diagram { padding: 8px; border-radius: 14px; }
 }
