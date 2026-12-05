@@ -2,6 +2,11 @@
 
 ## December 5 client revision
 
+Newest follow-up: [11:33–11:58 PM requests](docs/midnight-feedback-2026-12-05.md).
+The homepage now leads with category cards and live catalogue counts. The marked
+solar-field/About/marketing stock photos are retired; online marketing uses the
+client's social-platform graphic, and About us uses his countrywide company copy.
+
 Latest layout: [10:36–10:51 PM feedback](docs/late-feedback-2026-12-05.md).
 Primary offering links are visible below search; Products/Services/Solutions
 sit below the hero. Featured product photos come first. The earlier text-list

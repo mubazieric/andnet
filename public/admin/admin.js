@@ -209,10 +209,10 @@
         newItem: () => ({ id: 'offering', title: 'New offering', promise: '', icon: 'package', category: '', products: [], services: [], solutions: [] }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID', help: 'Keep cctv, internet or solar to match the primary menu.' }, { key: 'category', label: 'Product category ID', help: 'Use cctv, wireless or solar to open the matching catalogue group.' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
     ] },
-    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Detailed service descriptions, also used in the hero. The generic Internet-services photo is intentionally not displayed. Duplicate checklists and offering text-list cards are no longer shown.', cards: [
+    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Detailed service descriptions, also used in the hero. Standalone Internet and Solar photos are intentionally not displayed. Online marketing uses the supplied social-platform graphic. Duplicate checklists and offering text-list cards are no longer shown.', cards: [
       { fields: [{ key: 'services', type: 'list', label: 'Services', addLabel: 'Add service', title: (s) => s.title, thumb: (s) => h('span', { class: 'thumb' }, ico(s.icon || 'check')),
         newItem: () => ({ id: 'service-' + Date.now().toString(36), icon: 'check', title: 'New service', summary: '', steps: [], image: '' }),
-        fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image', help: 'Used for service photos except Internet, whose standalone photo was removed at the client’s request.' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
+        fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image', help: 'Displayed for CCTV and online marketing. Standalone Internet and Solar photos were removed at the client’s request.' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
     ] },
     { group: 'Website presentation' },
     { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Text and images move together: Logo → CCTV → Internet → Solar. The first slide uses the brand logo and introduction below. Other slide titles and descriptions come from Installation & support.', cards: [
@@ -231,13 +231,12 @@
       ] })),
     ] },
     { id: 'search', label: 'Website search', icon: 'search', view: viewSearch },
-    { id: 'about', label: 'About us', icon: 'info', cards: [
+    { id: 'about', label: 'About us', icon: 'info', intro: 'The client-supplied company description and countrywide coverage. The former laptop-table photo is no longer displayed.', cards: [
       { fields: [
         { key: 'about.heading', label: 'Heading' },
         { key: 'about.intro', label: 'About text', type: 'textarea', rows: 5, help: 'Leave a blank line between paragraphs.' },
         { key: 'about.vision', label: 'Vision', type: 'textarea', rows: 3 },
         { key: 'about.values', label: 'Values', type: 'strings', addLabel: 'Add value' },
-        { key: 'about.image', label: 'Photo (optional)', type: 'image', help: 'A real photo of your team, shop or an installation works best.' },
       ] },
     ] },
     { id: 'testimonials', label: 'Customer reviews', icon: 'quote', intro: 'The reviews section only appears once you add at least one review. Use real quotes from real customers, with their permission.', cards: [

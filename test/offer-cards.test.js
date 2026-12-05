@@ -20,11 +20,11 @@ test('all catalogue cards use image-overlay offer tiles with a labelled round en
   assert.equal((html.match(/class="price">Price on request/g) || []).length, c.products.length);
 });
 
-test('featured homepage products share the same offer-tile layout and retain enquiry links', () => {
+test('homepage leads with category tiles linking to the full image-overlay catalogue', () => {
   const html = render.home(updatedContent(null));
-  assert.equal((html.match(/class="product product-offer"/g) || []).length, 3);
-  assert.equal((html.match(/class="product-arrow"/g) || []).length, 3);
-  assert.ok(html.includes('Ask about HD CCTV cameras on WhatsApp'));
+  assert.equal((html.match(/class="category-offer"/g) || []).length, 3);
+  assert.equal((html.match(/class="product product-offer"/g) || []).length, 0);
+  assert.ok(html.includes('href="/products#cctv"'));
 });
 
 test('saved prices, availability and manufacturer links still render safely in overlay cards', () => {

@@ -147,7 +147,7 @@ module.exports = {
       summary:
         'Get your business found. We run social media pages, design websites and keep them updated so customers can reach you.',
       steps: ['Social media marketing', 'Website design', 'Website development and management'],
-      image: '',
+      image: '/images/social-media-platforms.webp',
     },
   ],
 
@@ -194,9 +194,9 @@ module.exports = {
   pillars,
 
   about: {
-    heading: 'A team you can call',
+    heading: 'About Andnet Solutions',
     intro:
-      'Andnet Solutions installs, configures and looks after internet, CCTV and solar systems that keep homes and businesses connected, protected and powered.',
+      'ANDNET SOLUTIONS is a trusted supply and installation company based on Rukiidi III Street, Fort Portal, Uganda.\n\nWe are experts in the supply, installation, and maintenance of:\n• Commercial and domestic solar systems\n• CCTV cameras and security systems\n• Internet solutions\n\nOur motto is simple: Solving Problems, Satisfying Needs - we deliver reliable, affordable, and professional services to homes, businesses, lodges, and institutions; countrywide.',
     vision:
       'To be the leading internet service provider in the industry, through innovative and reliable internet services, exceptional customer support and a strong commitment to our customers.',
     values: ['Integrity', 'Respect', 'Teamwork', 'Innovation', 'Customer focus'],

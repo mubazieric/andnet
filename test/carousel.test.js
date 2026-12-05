@@ -181,7 +181,7 @@ test('MTN timing migration runs once and preserves custom timings and autoplay',
 
 test('server renders full-width artwork, CTA trays, dots and a usable no-JS first slide', () => {
   const html = render.home(updatedContent(null));
-  assert.equal((html.match(/class="slide-backdrop"/g) || []).length, 4);
+  assert.equal((html.match(/class="slide-backdrop"/g) || []).length, 3);
   assert.equal((html.match(/class="slide-action"/g) || []).length, 4);
   assert.ok(html.includes('data-slider-transition="3000"'));
   assert.ok(html.includes('data-slider-interval="6"'));

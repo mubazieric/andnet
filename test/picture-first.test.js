@@ -25,7 +25,7 @@ test('Products/Services/Solutions follow the hero and pictured products come bef
   const solutions = html.indexOf('id="solutions"');
   assert.ok(hero < nav && nav < products && products < services && services < solutions);
   assert.equal((html.match(/class="offering-highlight"/g) || []).length, 3);
-  assert.equal((html.match(/class="product product-offer"/g) || []).length, 3);
+  assert.equal((html.match(/class="category-offer"/g) || []).length, 3);
 });
 
 test('duplicate offering lists and the generic Internet cable picture are no longer rendered', () => {

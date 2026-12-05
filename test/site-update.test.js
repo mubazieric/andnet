@@ -17,7 +17,7 @@ test('homepage includes solar and the client logo; all WhatsApp links use the ne
     const whatsapp = [...html.matchAll(/https:\/\/wa\.me\/(\d+)/g)].map((match) => match[1]);
     assert.ok(whatsapp.length > 0);
     assert.ok(whatsapp.every((number) => number === '256705196159'));
-    assert.equal((html.match(/src="\/images\/andnet-symbol\.webp/g) || []).length, html.includes('page-home') ? 4 : 2);
+    assert.equal((html.match(/src="\/images\/andnet-symbol\.webp/g) || []).length, html.includes('page-home') ? 3 : 2);
     assert.ok(html.includes('andnet-icon.png'));
     assert.ok(!/<header[\s\S]*?tel:[\s\S]*?<\/header>/.test(html));
   }
