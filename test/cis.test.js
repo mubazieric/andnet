@@ -6,10 +6,10 @@ const { seed, updatedContent } = require('../lib/store');
 const { models } = require('../data/offerings');
 const render = require('../lib/render');
 
-test('primary navigation has only CCTV, Internet and Solar; secondary links and search remain available', () => {
+test('compact menu keeps CCTV, Internet and Solar first, with search and other links available', () => {
   const html = render.home(seed);
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]), ['CCTV', 'Internet', 'Solar']);
+  assert.deepEqual([...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]).slice(0, 3), ['CCTV', 'Internet', 'Solar']);
   for (const text of ['Products', 'Services', 'Solutions', 'Online marketing', 'Contact us']) assert.ok(html.includes(`>${text}</a>`));
   assert.ok(html.includes('action="/search"'));
   assert.ok(html.includes('--signal:#008746'));
@@ -53,6 +53,7 @@ test('all genuine manufacturer model images exist, are distinct and do not imply
 test('one-time CIS migration retains admin edits, adds solar and models once, and preserves future colour edits', () => {
   const saved = structuredClone(seed);
   saved._solarBrandUpdate = true;
+  saved._clientRevisionUpdate = true; // Exercise the earlier migration independently.
   saved.products = saved.products.filter((p) => !p.reference);
   saved.products[0].description = 'My custom catalogue copy';
   saved.productCategories = saved.productCategories.filter((p) => p.id !== 'solar');

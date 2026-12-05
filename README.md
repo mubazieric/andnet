@@ -1,5 +1,13 @@
 # Andnet Solutions website
 
+## December 5 client revision
+
+- Compact search-and-menu header; hero text and supplied diagrams rotate together.
+- Catalogue uses 22 product-range photos supplied by Andie in WhatsApp on December 5, 2026. Photos are examples, not verified stock or exact-model guarantees.
+- The one-time `_clientRevisionUpdate` migration archives known previous catalogue records in `archivedProducts`, retains custom products and unrelated admin content, and installs the supplied symbol-only logo.
+- Duplicate installation checklists, the promises strip and the marked intro panel are no longer rendered. Service descriptions and the three-column offerings overview remain editable.
+- Content reset applies the current migrations as well as the original defaults.
+
 Website and admin portal for **Andnet Solutions**, Fort Portal: internet installation, CCTV and security systems, wireless equipment and online marketing.
 
 - **Public site:** homepage, products catalogue (`/products`) with filters and search, contact form, WhatsApp buttons, Google map.

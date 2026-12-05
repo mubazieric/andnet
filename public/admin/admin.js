@@ -51,8 +51,8 @@
   const markDirty = () => { dirty = true; $('#savebar').hidden = false; };
   const markClean = () => { dirty = false; $('#savebar').hidden = true; };
   function syncBrand() {
-    const value = saved?.brand?.logo || '/images/andnet-client-logo.webp';
-    const src = /^(\/media\/[a-z0-9]+|\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)|https?:\/\/[^\s"'<>]+)$/i.test(value) ? value : '/images/andnet-client-logo.webp';
+    const value = saved?.brand?.logo || '/images/andnet-symbol.webp';
+    const src = /^(\/media\/[a-z0-9]+|\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)|https?:\/\/[^\s"'<>]+)$/i.test(value) ? value : '/images/andnet-symbol.webp';
     document.querySelectorAll('.admin-logo').forEach((img) => { img.src = src; img.alt = `${saved?.brand?.name || 'Andnet Solutions'} logo`; });
   }
 
@@ -179,7 +179,7 @@
     { id: 'dashboard', label: 'Overview', icon: 'layout-dashboard', view: viewDashboard },
     { id: 'messages', label: 'Messages', icon: 'inbox', view: viewMessages },
     { group: 'CCTV · Internet · Solar' },
-    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar products. Featured reference models appear in the homepage model showcase; when none are featured, other featured products are used. Only mark availability confirmed after checking stock.', cards: [
+    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar product ranges and supplied photos. Featured products appear on the homepage. Confirm exact models, prices and stock before marking availability confirmed.', cards: [
       { fields: [{ key: 'products', type: 'list', label: 'Products', searchable: true, categoryFilter: true, addLabel: 'Add product',
         title: (p) => p.name, meta: (p) => (draft.productCategories.find((c) => c.id === p.category) || {}).name || 'No category',
         badge: (p) => [p.featured ? 'Featured' : '', p.reference ? 'Reference model' : ''].filter(Boolean).join(' · '),
@@ -209,18 +209,17 @@
         newItem: () => ({ id: 'offering', title: 'New offering', promise: '', icon: 'package', category: '', products: [], services: [], solutions: [] }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID', help: 'Keep cctv, internet or solar to match the primary menu.' }, { key: 'category', label: 'Product category ID', help: 'Use cctv, wireless or solar to open the matching catalogue group.' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
     ] },
-    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Detailed service descriptions and installation steps. CCTV, Internet and Solar appear first; online marketing remains a secondary offering.', cards: [
+    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Detailed service descriptions. These titles and descriptions also appear in the moving hero slides. Edit service lists in Products / Services / Solutions; duplicate checklists are no longer shown.', cards: [
       { fields: [{ key: 'services', type: 'list', label: 'Services', addLabel: 'Add service', title: (s) => s.title, thumb: (s) => h('span', { class: 'thumb' }, ico(s.icon || 'check')),
         newItem: () => ({ id: 'service-' + Date.now().toString(36), icon: 'check', title: 'New service', summary: '', steps: [], image: '' }),
-        fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'steps', label: 'Steps or offers', type: 'strings', addLabel: 'Add step', help: 'Steps containing the word "Free" get a Free tag.' }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
+        fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
     ] },
     { group: 'Website presentation' },
-    { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Edit the introduction and slideshow. Slide order remains Logo → CCTV → Internet → Solar. The first slide uses the logo from Brand & colours.', cards: [
+    { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Text and images move together: Logo → CCTV → Internet → Solar. The first slide uses the brand logo and introduction below. Other slide titles and descriptions come from Installation & support.', cards: [
       { fields: [
         { key: 'hero.heading', label: 'Headline' },
         { key: 'hero.subheading', label: 'Intro text', type: 'textarea' },
         { key: 'hero.primaryCta', label: 'Main button text', help: 'Scrolls to the contact form.' },
-        { key: 'hero.secondaryCta', label: 'Second button text', help: 'Opens the products page.' },
       ] },
       { title: 'Slideshow playback', help: 'Visitors can pause or select slides. Automatic rotation is disabled for visitors who request reduced motion.', fields: [
         { key: 'slideshow.autoplay', label: 'Rotate slides automatically', type: 'bool' },
@@ -232,11 +231,6 @@
       ] })),
     ] },
     { id: 'search', label: 'Website search', icon: 'search', view: viewSearch },
-    { id: 'promises', label: 'Free promises', icon: 'badge-check', intro: 'The promises strip below the three-column overview.', cards: [
-      { fields: [{ key: 'promises', type: 'list', label: 'Promises', addLabel: 'Add promise', title: (p) => p.title, thumb: (p) => h('span', { class: 'thumb' }, ico(p.icon || 'check')),
-        newItem: () => ({ icon: 'check', title: 'New promise', text: '' }),
-        fields: [{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
-    ] },
     { id: 'about', label: 'About us', icon: 'info', cards: [
       { fields: [
         { key: 'about.heading', label: 'Heading' },
@@ -325,7 +319,7 @@
         h('p', { class: 'help dashboard-note' }, 'Slideshow order: Logo → CCTV → Internet → Solar. Website search updates automatically when content is saved.')),
       h('section', { class: 'card' }, h('h2', {}, 'Common tasks'), h('p', { class: 'help' }, 'Jump straight to the things you change most.'),
         h('div', { class: 'quick' },
-          [['products', 'Manage products', 'Photos, reference models, stock and prices'], ['offerings', 'Edit the three-column overview', 'Products, services and solutions'], ['hero', 'Edit the slideshow', 'Logo first, then CCTV, Internet and Solar'], ['services', 'Installation & support', 'Descriptions, steps and online marketing'], ['brand', 'Logo, tagline & green theme', 'Your public website identity'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
+          [['products', 'Manage products', 'Supplied photos, product ranges, stock and prices'], ['offerings', 'Edit the three-column overview', 'Products, services and solutions'], ['hero', 'Edit the slideshow', 'Logo first, then CCTV, Internet and Solar'], ['services', 'Installation & support', 'Service descriptions, slide text and online marketing'], ['brand', 'Logo, tagline & green theme', 'Your public website identity'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
             .map(([id, t, d]) => h('button', { type: 'button', onclick: () => go(id) }, h('strong', {}, t), h('span', {}, d))))),
       s.storage === 'files' ? h('section', { class: 'card' }, h('h2', {}, 'Storage note'), h('p', { class: 'help' }, 'This copy is saving to local files. On Railway, add a PostgreSQL database so changes, messages and images survive redeploys (see README).')) : null);
   }

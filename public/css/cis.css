@@ -89,33 +89,77 @@ body { background: var(--cream); }
   .secondary-inner { flex-wrap: wrap; gap: .7rem; padding-block: .75rem; }
   .site-search { flex-basis: 100%; }
 }
+
+/* December revision: a compact search/menu header and full-width moving hero. */
+:root { --header-h: 96px; }
+.site-header .header-inner { height: 96px; display: flex; position: relative; gap: 1.5rem; }
+.site-header .brand { margin-right: auto; flex-shrink: 0; }
+.site-header .logo-img { width: 64px; height: 64px; object-fit: contain; padding: 5px; background: #fff; border-radius: 50%; }
+.site-header .site-search { flex: 0 1 350px; }
+.site-header .menu-btn { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; border: 1px solid #ffffff70; background: transparent; border-radius: 12px; cursor: pointer; }
+.site-header .bars, .site-header .bars::before, .site-header .bars::after { display: block; position: relative; width: 20px; height: 2px; }
+.site-header .bars::before, .site-header .bars::after { content: ""; position: absolute; left: 0; }
+.site-header .bars::before { top: -6px; }
+.site-header .bars::after { top: 6px; }
+.site-header [aria-expanded="true"] .bars { background: transparent; }
+.site-header [aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+.site-header [aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+.site-header .bars, .site-header .bars::before, .site-header .bars::after { background: #fff; }
+.site-header .nav { display: none; position: absolute; inset: 96px 0 auto auto; width: min(390px, 100%); background: #075134; padding: 1rem; border-radius: 0 0 20px 20px; box-shadow: 0 18px 30px #003c2230; z-index: 20; }
+.site-header .nav.open { display: grid; gap: .25rem; }
+.site-header .nav a { display: block; border: 0; border-radius: 10px; padding: .8rem 1rem; }
+.hero { padding: 2rem 0 5rem; }
+.hero .hero-grid { display: block; }
+.hero-slideshow { max-width: none; padding: 1.5rem 2rem; border-radius: 24px; }
+.slider-stage { height: 510px; }
+.hero-slide { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; align-items: center; gap: 1rem 2.5rem; }
+.slide-copy { min-width: 0; }
+.hero .slide-copy h1, .hero .slide-copy h2 { color: #075134; font: 700 clamp(2.3rem, 4vw, 4rem)/1.06 var(--sans); max-width: 16ch; letter-spacing: -.035em; margin: 1rem 0; }
+.hero .slide-copy .lede { color: #365b44; font-size: 1.08rem; line-height: 1.65; margin-bottom: 1.5rem; }
+.hero .slide-copy .eyebrow { color: #217044; }
+.slide-image { height: 100%; width: 100%; }
+.slide-image > img, .slide-image > .logo-img { max-height: 430px; }
+.slide-caption { grid-column: 1 / -1; }
+.hero-slide:not([hidden]) .slide-copy { animation: slide-copy-in .65s ease-out both; }
+.hero-slide:not([hidden]) .slide-image { animation: slide-image-in .8s ease-out both; }
+@keyframes slide-copy-in { from { opacity: 0; transform: translateX(-25px); } to { opacity: 1; transform: none; } }
+@keyframes slide-image-in { from { opacity: 0; transform: translateX(25px); } to { opacity: 1; transform: none; } }
+.product { border-radius: 22px; overflow: hidden; box-shadow: 0 12px 32px -24px #075134; }
+.product .product-media img { object-fit: contain; background: #fff; transform: none; padding: 1rem; }
+.product:hover .product-media img { transform: none; }
+.service-grid { grid-template-columns: 1fr 1fr; }
+.service-head { grid-column: 1; }
+.service-showcase { grid-column: 2; }
+.footer-brand .logo-img { background: #fff; border-radius: 50%; width: 90px; height: 90px; object-fit: contain; }
 @media (max-width: 900px) {
-  .header-inner { height: 96px; }
-  :root { --header-h: 220px; }
-  .site-header .nav { background: #075134; top: 96px; z-index: 5; }
-  .site-header .nav a { border: 0; border-radius: 0; }
-  .site-header .bars, .site-header .bars::before, .site-header .bars::after { background: #fff; }
-  .hero-grid { gap: 2.5rem; }
-  .hero-slideshow { width: 100%; max-width: 620px; margin: auto; }
+  :root { --header-h: 146px; }
+  .site-header .header-inner { height: auto; min-height: 146px; flex-wrap: wrap; gap: .6rem; padding-block: .7rem; }
+  .site-header .brand { flex: 1; }
+  .site-header .site-search { order: 3; flex: 1 0 100%; min-width: 0; }
+  .site-header .nav { top: 100%; }
+  .site-header .logo-img { height: 54px; width: 54px; }
+  .hero-slideshow { padding: 1.2rem; }
+  .slider-stage { height: 640px; }
+  .hero-slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 1rem; }
+  .hero .slide-copy h1, .hero .slide-copy h2 { font-size: 2.4rem; max-width: 24ch; }
+  .hero .slide-copy .lede { font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; }
+  .slide-image > img, .slide-image > .logo-img { max-height: 285px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-head, .service-showcase { grid-column: 1; }
+}
+@media (max-width: 400px) {
+  .site-header .brand-lockup strong { font-size: .85rem; }
+  .site-header .brand-lockup > span { font-size: .65rem; }
+  .hero .slide-copy h1, .hero .slide-copy h2 { font-size: 2rem; }
+  .slider-stage { height: 680px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide:not([hidden]) .slide-copy, .hero-slide:not([hidden]) .slide-image { animation: none; }
+}
+@media (max-width: 900px) {
   .pillar-grid { grid-template-columns: 1fr; }
-  .brand-lockup strong { font-size: 1.1rem; }
 }
 @media (max-width: 560px) {
-  :root { --header-h: 245px; }
-  .brand-lockup { max-width: 190px; }
-  .brand-lockup strong { font-size: 1rem; }
-  .brand-lockup > span { font-size: .73rem; }
-  .header-inner { gap: .7rem; }
-  .site-header .logo-img { height: 70px; }
-  .site-header .brand { gap: .55rem; }
-  .menu-btn { flex: none; width: 40px; }
-  .secondary-nav { gap: .4rem 1rem; }
-  .secondary-nav a { font-size: .85rem; }
-  .hero { padding-top: 2.5rem; }
-  .hero h1 { font-size: 3rem; }
-  .hero-slideshow { padding: 10px; border-radius: 16px; }
-  .slider-stage { height: 410px; }
-  .slide-image > img, .slide-image > .logo-img { max-height: 348px; }
   .slide-caption { font-size: .85rem; }
   .slider-controls { gap: .3rem; }
   .slider-controls button { min-width: 34px; min-height: 38px; }

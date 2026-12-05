@@ -13,6 +13,14 @@
       current = (index + slides.length) % slides.length;
       slides.forEach((s, i) => { s.hidden = i !== current; });
       dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+      slides.forEach((s, i) => {
+        const heading = s.querySelector('h1, h2');
+        if (heading) {
+          const replacement = document.createElement(i === current ? 'h1' : 'h2');
+          replacement.textContent = heading.textContent;
+          heading.replaceWith(replacement);
+        }
+      });
       if (announce) status.textContent = slides[current].getAttribute('aria-label');
     };
     const schedule = () => {
@@ -63,6 +71,11 @@
     });
     nav.addEventListener('click', (ev) => {
       if (ev.target.closest('a')) { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); btn.focus();
+      }
     });
   }
 

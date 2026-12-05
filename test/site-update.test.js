@@ -7,8 +7,8 @@ const path = require('node:path');
 
 test('admin login and dashboard use the same supplied logo and favicon as the public site', () => {
   const html = fs.readFileSync(path.join(__dirname, '../public/admin/index.html'), 'utf8');
-  assert.equal((html.match(/src="\/images\/andnet-client-logo\.webp\?v=12"/g) || []).length, 2);
-  assert.ok(html.includes('/images/andnet-icon.png?v=12'));
+  assert.equal((html.match(/src="\/images\/andnet-symbol\.webp\?v=16"/g) || []).length, 2);
+  assert.ok(html.includes('/images/andnet-icon.png?v=16'));
   assert.ok(!html.includes('/favicon.svg'));
 });
 
@@ -17,7 +17,7 @@ test('homepage includes solar and the client logo; all WhatsApp links use the ne
     const whatsapp = [...html.matchAll(/https:\/\/wa\.me\/(\d+)/g)].map((match) => match[1]);
     assert.ok(whatsapp.length > 0);
     assert.ok(whatsapp.every((number) => number === '256705196159'));
-    assert.equal((html.match(/src="\/images\/andnet-client-logo\.webp/g) || []).length, html.includes('page-home') ? 4 : 2);
+    assert.equal((html.match(/src="\/images\/andnet-symbol\.webp/g) || []).length, html.includes('page-home') ? 4 : 2);
     assert.ok(html.includes('andnet-icon.png'));
     assert.ok(!/<header[\s\S]*?tel:[\s\S]*?<\/header>/.test(html));
   }
@@ -54,7 +54,8 @@ test('existing saved content receives the update without losing custom content',
   assert.equal(migrated.brand.logo, seed.brand.logo);
   assert.equal(migrated.services.filter((service) => service.id === 'solar').length, 1);
   assert.equal(migrated.services[0].summary, 'Custom internet description');
-  assert.deepEqual(migrated.products, saved.products);
+  assert.deepEqual(migrated.archivedProducts, saved.products);
+  assert.equal(migrated.products.length, 22);
 
   migrated.contact.whatsapp = '256700000000';
   migrated.brand.logo = '/media/newlogo';

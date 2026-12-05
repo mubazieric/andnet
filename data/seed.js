@@ -41,7 +41,7 @@ module.exports = {
   brand: {
     name: 'Andnet Solutions',
     tagline: 'Solving problems, satisfying needs',
-    logo: '/images/andnet-client-logo.webp',
+    logo: '/images/andnet-symbol.webp',
     colors: {
        navy: '#075134',
        slate: '#217044',
