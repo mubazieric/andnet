@@ -31,6 +31,8 @@ test('site search matches all three pillars, reference models, spelling variants
   const escaped = render.searchResults(seed, attack);
   assert.ok(!escaped.includes(attack));
   assert.ok(escaped.includes('&lt;script&gt;'));
+  assert.ok(render.searchResults(seed, '$&').includes('name="q" value="$&amp;"'));
+  assert.ok(render.searchResults(seed, '$`').includes('name="q" value="$`"'));
   assert.ok(!render.searchResults(seed, ['bad']).includes('Results for'));
 });
 
