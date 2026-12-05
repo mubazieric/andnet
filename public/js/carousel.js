@@ -1,5 +1,5 @@
 // MTN Business interaction pattern, implemented without third-party dependencies.
-// Whole-banner crossfade, 6-second autoplay, dots, swipe, hover/focus pause.
+// Whole-banner crossfade, configurable autoplay, dots, swipe, hover/focus pause.
 (function (root) {
   function createCarousel(slider, env = window) {
     const doc = env.document;
@@ -9,7 +9,7 @@
     const status = slider.querySelector('[data-slide-status]');
     const stage = slider.querySelector('.slider-stage');
     const motion = env.matchMedia('(prefers-reduced-motion: reduce)');
-    const seconds = Math.min(30, Math.max(3, Number(slider.dataset.sliderInterval) || 6));
+    const seconds = Math.min(30, Math.max(3, Number(slider.dataset.sliderInterval) || 3));
     let current = 0, timer = null, hovered = false, pointer = null;
     let paused = slider.dataset.sliderAutoplay === 'false' || motion.matches;
     const listeners = [];

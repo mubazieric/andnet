@@ -221,9 +221,9 @@
         { key: 'hero.subheading', label: 'Intro text', type: 'textarea' },
         { key: 'hero.primaryCta', label: 'Main button text', help: 'Scrolls to the contact form.' },
       ] },
-      { title: 'Slideshow playback', help: 'MTN Business-style full-width banners crossfade over 3 seconds. The default is 6 seconds between transitions. Dots, swipes and arrow keys change slides; hover and keyboard focus temporarily pause autoplay. Reduced-motion visitors start paused.', fields: [
+      { title: 'Slideshow playback', help: 'MTN Business-style full-width banners crossfade over 3 seconds. The requested default is 3 seconds between transitions. Dots, swipes and arrow keys change slides; hover and keyboard focus temporarily pause autoplay. Reduced-motion visitors start paused.', fields: [
         { key: 'slideshow.autoplay', label: 'Rotate slides automatically', type: 'bool' },
-        { key: 'slideshow.interval', label: 'Time between transitions', type: 'select', options: ['5', '6', '7', '10', '15'].map((n) => ({ value: n, label: `${n} seconds${n === '6' ? ' (MTN-style default)' : ''}` })) },
+        { key: 'slideshow.interval', label: 'Time between transitions', type: 'select', options: ['3', '5', '6', '7', '10', '15'].map((n) => ({ value: n, label: `${n} seconds${n === '3' ? ' (default)' : ''}` })) },
       ] },
       ...['cctv', 'internet', 'solar'].map((id, i) => ({ title: `Slide ${i + 2}: ${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)}`, fields: [
         { key: `slideshow.${id}Image`, label: 'Slide image', type: 'image', help: 'The full image is shown without cropping. Clear text is important for diagrams. Removing a custom image restores the original supplied diagram.' },

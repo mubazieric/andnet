@@ -2,6 +2,10 @@
 
 ## December 5 client revision
 
+The requested autoplay interval is now **3 seconds** (updated from the original
+6-second MTN reference). `_threeSecondSlideshowUpdate` applies this once to saved
+content; later administrator timing changes remain editable.
+
 ### MTN-style product offers
 
 Homepage and catalogue products now share a rounded image-overlay offer tile:

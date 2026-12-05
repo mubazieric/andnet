@@ -24,7 +24,7 @@ class Element {
   getAttribute(key) { return this.attrs[key]; }
 }
 
-function fixture({ reduced = false, autoplay = true } = {}) {
+function fixture({ reduced = false, autoplay = true, interval = '6' } = {}) {
   const slider = new Element(), doc = new Element(), motion = new Element();
   const stage = new Element(), pause = new Element(), status = new Element(), controls = new Element();
   const slides = Array.from({ length: 4 }, (_, i) => {
@@ -34,7 +34,7 @@ function fixture({ reduced = false, autoplay = true } = {}) {
   });
   const dots = slides.map(() => new Element());
   dots.forEach((dot) => { dot.focus = () => { doc.activeElement = dot; }; });
-  slider.dataset = { sliderInterval: '6', sliderAutoplay: String(autoplay) };
+  slider.dataset = { sliderInterval: interval, sliderAutoplay: String(autoplay) };
   const elements = [slider, stage, pause, ...slides, ...dots];
   slider.focus = () => { doc.activeElement = slider; slider.emit('focusin'); };
   slider.contains = (el) => elements.includes(el);
@@ -163,6 +163,7 @@ test('horizontal swipes advance both ways; vertical scroll, short drags and canc
 
 test('MTN timing migration runs once and preserves custom timings and autoplay', () => {
   const old = structuredClone(seed);
+  old._threeSecondSlideshowUpdate = true; // Exercise the historical timing migration separately.
   old.slideshow.interval = '7';
   old.slideshow.autoplay = false;
   const c = updatedContent(old);
@@ -179,9 +180,31 @@ test('server renders full-width artwork, CTA trays, dots and a usable no-JS firs
   assert.equal((html.match(/class="slide-backdrop"/g) || []).length, 4);
   assert.equal((html.match(/class="slide-action"/g) || []).length, 4);
   assert.ok(html.includes('data-slider-transition="3000"'));
-  assert.ok(html.includes('data-slider-interval="6"'));
-  assert.ok(html.includes('/js/carousel.js?v=17'));
+  assert.ok(html.includes('data-slider-interval="3"'));
+  assert.ok(html.includes('/js/carousel.js?v=19'));
   assert.ok(html.includes('/css/carousel.css?v=17'));
   assert.ok(!html.includes('class="wrap hero-grid"'));
   assert.equal((html.match(/ hidden inert/g) || []).length, 3);
+});
+
+test('requested 3-second interval migrates once without changing playback preferences or later edits', () => {
+  const old = updatedContent(null);
+  delete old._threeSecondSlideshowUpdate;
+  old.slideshow.interval = '6';
+  old.slideshow.autoplay = false;
+  const next = updatedContent(old);
+  assert.equal(next.slideshow.interval, '3');
+  assert.equal(next.slideshow.autoplay, false);
+  next.slideshow.interval = '10';
+  assert.equal(updatedContent(next).slideshow.interval, '10');
+});
+
+test('3-second configuration and missing interval both schedule transitions after 3000ms', () => {
+  for (const interval of ['3', '']) {
+    const f = fixture({ interval });
+    assert.equal([...f.timers.values()][0].ms, 3000);
+    f.tick();
+    assert.equal(f.carousel.current, 1);
+    f.carousel.destroy();
+  }
 });

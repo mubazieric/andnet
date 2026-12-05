@@ -70,7 +70,7 @@ module.exports = {
 
   slideshow: {
     autoplay: true,
-    interval: '6',
+    interval: '3',
     cctvImage: '/images/cctv-remote-access-diagram.webp',
     internetImage: '/images/internet-connections-diagram.webp',
     solarImage: '/images/solar-system-diagram.webp',
