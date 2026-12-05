@@ -2,6 +2,16 @@
 
 ## December 5 client revision
 
+### MTN-style product offers
+
+Homepage and catalogue products now share a rounded image-overlay offer tile:
+category and large title at the top, a green contrast gradient, price/quotation
+at the bottom and a circular enquiry arrow. Supplied photos, product descriptions,
+availability, manufacturer links and WhatsApp actions are retained. Cards grow
+with their content and reflow from three columns to two to one on mobile.
+Unknown prices stay "Price on request"; the design does not invent MTN-style
+"starting from" prices or stock claims.
+
 ### MTN Business slideshow follow-up
 
 Verified against the live MTN Uganda Business hero: full-width image banners,
