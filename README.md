@@ -2,9 +2,9 @@
 
 ## December 5 client revision
 
-The requested autoplay interval is now **3 seconds** (updated from the original
-6-second MTN reference). `_threeSecondSlideshowUpdate` applies this once to saved
-content; later administrator timing changes remain editable.
+The requested autoplay interval is restored to **6 seconds**.
+`_sixSecondSlideshowRestore` applies this once to saved content, superseding the
+earlier 3-second request; later administrator timing changes remain editable.
 
 ### MTN-style product offers
 

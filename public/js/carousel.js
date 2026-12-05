@@ -9,7 +9,7 @@
     const status = slider.querySelector('[data-slide-status]');
     const stage = slider.querySelector('.slider-stage');
     const motion = env.matchMedia('(prefers-reduced-motion: reduce)');
-    const seconds = Math.min(30, Math.max(3, Number(slider.dataset.sliderInterval) || 3));
+    const seconds = Math.min(30, Math.max(3, Number(slider.dataset.sliderInterval) || 6));
     let current = 0, timer = null, hovered = false, pointer = null;
     let paused = slider.dataset.sliderAutoplay === 'false' || motion.matches;
     const listeners = [];

@@ -9,7 +9,7 @@ test('existing saved content gains editable slideshow defaults', () => {
   const old = structuredClone(seed);
   delete old.slideshow;
   const migrated = updatedContent(old);
-  assert.equal(migrated.slideshow.interval, '3');
+  assert.equal(migrated.slideshow.interval, '6');
   assert.equal(migrated.slideshow.autoplay, true);
   assert.equal(migrated.slideshow.solarImage, '/images/solar-system-diagram.webp');
 });

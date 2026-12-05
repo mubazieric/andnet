@@ -164,6 +164,7 @@ test('horizontal swipes advance both ways; vertical scroll, short drags and canc
 test('MTN timing migration runs once and preserves custom timings and autoplay', () => {
   const old = structuredClone(seed);
   old._threeSecondSlideshowUpdate = true; // Exercise the historical timing migration separately.
+  old._sixSecondSlideshowRestore = true;
   old.slideshow.interval = '7';
   old.slideshow.autoplay = false;
   const c = updatedContent(old);
@@ -180,8 +181,8 @@ test('server renders full-width artwork, CTA trays, dots and a usable no-JS firs
   assert.equal((html.match(/class="slide-backdrop"/g) || []).length, 4);
   assert.equal((html.match(/class="slide-action"/g) || []).length, 4);
   assert.ok(html.includes('data-slider-transition="3000"'));
-  assert.ok(html.includes('data-slider-interval="3"'));
-  assert.ok(html.includes('/js/carousel.js?v=19'));
+  assert.ok(html.includes('data-slider-interval="6"'));
+  assert.ok(html.includes('/js/carousel.js?v=20'));
   assert.ok(html.includes('/css/carousel.css?v=17'));
   assert.ok(!html.includes('class="wrap hero-grid"'));
   assert.equal((html.match(/ hidden inert/g) || []).length, 3);
@@ -199,12 +200,24 @@ test('requested 3-second interval migrates once without changing playback prefer
   assert.equal(updatedContent(next).slideshow.interval, '10');
 });
 
-test('3-second configuration and missing interval both schedule transitions after 3000ms', () => {
-  for (const interval of ['3', '']) {
+test('3-second configuration remains supported and missing interval defaults to 6 seconds', () => {
+  for (const [interval, expected] of [['3', 3000], ['', 6000]]) {
     const f = fixture({ interval });
-    assert.equal([...f.timers.values()][0].ms, 3000);
+    assert.equal([...f.timers.values()][0].ms, expected);
     f.tick();
     assert.equal(f.carousel.current, 1);
     f.carousel.destroy();
   }
+});
+
+test('restoring 6 seconds updates saved content once and preserves subsequent admin edits', () => {
+  const old = updatedContent(null);
+  delete old._sixSecondSlideshowRestore;
+  old.slideshow.interval = '3';
+  old.slideshow.autoplay = false;
+  const next = updatedContent(old);
+  assert.equal(next.slideshow.interval, '6');
+  assert.equal(next.slideshow.autoplay, false);
+  next.slideshow.interval = '10';
+  assert.equal(updatedContent(next).slideshow.interval, '10');
 });
