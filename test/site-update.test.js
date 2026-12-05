@@ -55,7 +55,7 @@ test('existing saved content receives the update without losing custom content',
   assert.equal(migrated.services.filter((service) => service.id === 'solar').length, 1);
   assert.equal(migrated.services[0].summary, 'Custom internet description');
   assert.deepEqual(migrated.archivedProducts, saved.products);
-  assert.equal(migrated.products.length, 22);
+  assert.equal(migrated.products.length, 25);
 
   migrated.contact.whatsapp = '256700000000';
   migrated.brand.logo = '/media/newlogo';

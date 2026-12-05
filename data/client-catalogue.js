@@ -5,6 +5,9 @@ const ranges = [
   ['ip-cameras', 'IP CCTV cameras', 'cctv', 'Network camera systems with suitable recording and remote-viewing options.'],
   ['wifi-cameras', 'Wi-Fi CCTV cameras', 'cctv', 'Wireless camera options for suitable Wi-Fi coverage and supported recording.'],
   ['4g-cameras', '4G CCTV cameras', 'cctv', 'SIM-enabled cameras for sites with suitable mobile coverage. Ask about data and power requirements.'],
+  ['dvr-systems', 'DVR systems', 'cctv', 'Digital video recorder systems for compatible HD cameras, with recording storage and cabling selected for your installation.', 'hd-cameras'],
+  ['nvr-systems', 'NVR systems', 'cctv', 'Network video recorder systems for compatible IP cameras, with suitable network equipment and recording storage.', 'ip-cameras'],
+  ['solar-cameras', 'Solar CCTV cameras', 'cctv', 'Solar-powered camera options for suitable sites. Confirm mobile coverage, battery capacity and recording requirements.', '4g-cameras'],
   ['hard-disks', 'CCTV hard disks', 'cctv', 'Recording storage selected for recorder compatibility, camera count and retention needs.'],
   ['cctv-accessories', 'CCTV camera accessories', 'cctv', 'Camera cables, connectors, power supplies, mounting hardware and installation accessories.'],
   ['wifi-routers', 'Wi-Fi routers', 'wireless', 'Routers for home and office wireless coverage and compatible internet connections.'],
@@ -25,10 +28,11 @@ const ranges = [
   ['solar-accessories', 'Solar accessories', 'solar', 'Solar cables, connectors, protection devices, mounting hardware and installation accessories.'],
 ];
 
-module.exports = ranges.map(([id, name, category, description], i) => ({
+// Andie's quoted messages at 5:32-5:33 PM explicitly reuse these three photos.
+module.exports = ranges.map(([id, name, category, description, photo = id]) => ({
   id: `range-${id}`, name, category, description,
-  image: `/images/products/client-${id}.webp`,
+  image: `/images/products/client-${photo}.webp`,
   icon: category === 'cctv' ? 'cctv' : category === 'solar' ? 'sun' : 'wifi',
-  price: '', availability: 'on-request', featured: [0, 6, 15].includes(i),
+  price: '', availability: 'on-request', featured: ['hd-cameras', 'wifi-routers', 'solar-panels'].includes(id),
   clientPhoto: true,
 }));

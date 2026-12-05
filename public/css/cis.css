@@ -130,6 +130,8 @@ body { background: var(--cream); }
 .service-grid { grid-template-columns: 1fr 1fr; }
 .service-head { grid-column: 1; }
 .service-showcase { grid-column: 2; }
+.service-photo.service-photo-client { background: #fff; }
+.service-photo.service-photo-client img { object-fit: contain; padding: 1rem; transform: none; }
 .footer-brand .logo-img { background: #fff; border-radius: 50%; width: 90px; height: 90px; object-fit: contain; }
 @media (max-width: 900px) {
   :root { --header-h: 146px; }

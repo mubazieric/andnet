@@ -122,7 +122,7 @@ module.exports = {
         'Online monitoring',
         'Free maintenance and support',
       ],
-      image: '',
+      image: '/images/products/client-hd-cameras.webp',
     },
     {
       id: 'solar',

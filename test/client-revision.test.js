@@ -11,8 +11,8 @@ test('client catalogue replaces known records once and archives edits without lo
   old.products[0].description = 'An admin edit to preserve';
   old.products.push({ id: 'custom-item', name: 'Custom', category: 'solar', description: 'Keep me' });
   const c = updatedContent(old);
-  assert.equal(c.products.length, 23);
-  assert.equal(c.products.filter((p) => p.clientPhoto).length, 22);
+  assert.equal(c.products.length, 26);
+  assert.equal(c.products.filter((p) => p.clientPhoto).length, 25);
   assert.equal(c.archivedProducts[0].description, 'An admin edit to preserve');
   assert.ok(c.products.some((p) => p.id === 'custom-item'));
   assert.ok(!c.productCategories.some((p) => p.id === 'security'));
@@ -21,7 +21,7 @@ test('client catalogue replaces known records once and archives edits without lo
   assert.deepEqual(updatedContent(c), c);
 });
 
-test('all supplied product photos exist, are distinct and cover all three offerings', () => {
+test('all 22 supplied photos exist across the 25 explicitly assigned product ranges', () => {
   const hashes = new Set(ranges.map((p) => {
     const bytes = fs.readFileSync(path.join(__dirname, '../public', p.image));
     return require('node:crypto').createHash('sha256').update(bytes).digest('hex');

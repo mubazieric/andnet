@@ -2,6 +2,12 @@
 
 ## December 5 client revision
 
+Image follow-up: see [the WhatsApp image-request audit](docs/client-feedback-audit.md).
+The catalogue now has 25 ranges using 22 supplied photos: Andie explicitly
+reused three photos for DVR systems, NVR systems and solar CCTV cameras.
+The old wall-of-cameras homepage image and old CCTV category picture have
+also been replaced with the supplied HD-system photo.
+
 The requested autoplay interval is restored to **6 seconds**.
 `_sixSecondSlideshowRestore` applies this once to saved content, superseding the
 earlier 3-second request; later administrator timing changes remain editable.
@@ -129,15 +135,16 @@ Icons: [Lucide](https://lucide.dev) (ISC licence). Fonts: Karla and Old Standard
 The public design includes locally hosted, optimised illustrative photography
 from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash
 License). Images are illustrative, not photographs of Andnet staff or specific
-products. The original 27 catalogue products have their own unique, relevant photo in
-`public/images/products/`; no image is reused between products. The admin portal
-can replace any image with the business's own photographs.
+products. The original 27 illustrative catalogue records and their images are
+retained for recovery, but those records are archived rather than publicly shown.
+The current catalogue uses Andie's 22 supplied photos for 25 ranges, including
+his three explicit photo-reuse instructions. The admin portal can replace images.
 
-Six additional real-model reference listings use distinct product photographs
+Six legacy real-model reference listings used distinct product photographs
 from the manufacturers' current public product pages (checked 5 December 2026).
 Their exact page and image URLs are recorded in `data/offerings.js`. Images and
-trademarks belong to TP-Link/Tapo and Victron Energy. These listings explicitly
-require stock and price confirmation; they are not a claim of local inventory,
+trademarks belong to TP-Link/Tapo and Victron Energy. Those archived listings
+required stock and price confirmation; they were not a claim of local inventory,
 authorised-dealer status or that each model is the newest release.
 
 The homepage follows the client's green CCTV / Internet / Solar structure.

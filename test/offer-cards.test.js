@@ -17,7 +17,7 @@ test('all catalogue cards use image-overlay offer tiles with a labelled round en
     assert.ok(html.includes(`Send an enquiry about ${render.e(p.name)}`));
   }
   assert.ok(!html.includes('Starting from'));
-  assert.equal((html.match(/class="price">Price on request/g) || []).length, 22);
+  assert.equal((html.match(/class="price">Price on request/g) || []).length, c.products.length);
 });
 
 test('featured homepage products share the same offer-tile layout and retain enquiry links', () => {
