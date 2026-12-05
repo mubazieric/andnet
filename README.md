@@ -2,6 +2,23 @@
 
 ## December 5 client revision
 
+### MTN Business slideshow follow-up
+
+Verified against the live MTN Uganda Business hero: full-width image banners,
+overlaid copy, bottom CTA tray, navigation dots, infinite autoplay at 6-second
+intervals and 3-second whole-slide crossfades. Andnet uses its own photos,
+green identity and the original logo / CCTV / Internet / Solar sequence.
+Supplied diagrams remain uncropped in a foreground panel.
+
+`public/js/carousel.js` also supports touch/pen swipes and ArrowLeft/ArrowRight,
+Home and End keys. Hover, keyboard focus and background tabs suspend rotation;
+it resumes when those conditions clear. The explicit Pause button stays paused
+until Play. Reduced-motion users start paused and get instant transitions.
+Without JavaScript the first banner and its action remain usable.
+
+The one-time `_mtnSlideshowUpdate` migration changes the old shipped 7-second
+default to 6 seconds, without changing custom timings, content or autoplay.
+
 - Compact search-and-menu header; hero text and supplied diagrams rotate together.
 - Catalogue uses 22 product-range photos supplied by Andie in WhatsApp on December 5, 2026. Photos are examples, not verified stock or exact-model guarantees.
 - The one-time `_clientRevisionUpdate` migration archives known previous catalogue records in `archivedProducts`, retains custom products and unrelated admin content, and installs the supplied symbol-only logo.
