@@ -1,4 +1,41 @@
 (() => {
+  // Logo → CCTV → Internet → Solar. Pause on interaction and honour reduced motion.
+  const slider = document.querySelector('[data-slider]');
+  if (slider) {
+    const slides = [...slider.querySelectorAll('[data-slide]')];
+    const dots = [...slider.querySelectorAll('[data-slide-to]')];
+    const pause = slider.querySelector('[data-slide-pause]');
+    const status = slider.querySelector('[data-slide-status]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0, paused = motion.matches, timer = null, hover = false;
+    const show = (index, announce = false) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.hidden = i !== current; });
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+      if (announce) status.textContent = slides[current].getAttribute('aria-label');
+    };
+    const schedule = () => {
+      clearInterval(timer); timer = null;
+      pause.textContent = paused ? 'Play' : 'Pause';
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      if (!paused && !hover && !document.hidden && !slider.contains(document.activeElement)) {
+        timer = setInterval(() => show(current + 1), 7000);
+      }
+    };
+    const manual = (index) => { paused = true; show(index, true); schedule(); };
+    slider.querySelector('[data-slider-controls]').hidden = false;
+    slider.querySelector('[data-slide-prev]').addEventListener('click', () => manual(current - 1));
+    slider.querySelector('[data-slide-next]').addEventListener('click', () => manual(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => manual(i)));
+    pause.addEventListener('click', () => { paused = !paused; schedule(); });
+    slider.addEventListener('mouseenter', () => { hover = true; schedule(); });
+    slider.addEventListener('mouseleave', () => { hover = false; schedule(); });
+    slider.addEventListener('focusin', schedule);
+    slider.addEventListener('focusout', () => queueMicrotask(schedule));
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', () => { paused = motion.matches; schedule(); });
+    show(0); schedule();
+  }
   // Reveal only when supported and requested; a no-JS visitor still sees all content.
   if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const targets = [...document.querySelectorAll('[data-reveal]')];
@@ -37,11 +74,12 @@
     const blocks = [...document.querySelectorAll('[data-block]')];
     const empty = document.querySelector('[data-empty]');
     let cat = 'all';
+    const normalizeSearch = (s) => s.toLowerCase().replace(/[‑–—-]/g, ' ').replace(/\bwi\s*fi\b/g, 'wifi');
     const apply = () => {
-      const q = (search?.value || '').trim().toLowerCase();
+      const q = normalizeSearch((search?.value || '').trim());
       let shown = 0;
       cards.forEach((c) => {
-        const ok = (cat === 'all' || c.dataset.cat === cat) && (!q || c.dataset.name.includes(q));
+        const ok = (cat === 'all' || c.dataset.cat === cat) && (!q || normalizeSearch(c.dataset.name).includes(q));
         c.hidden = !ok; if (ok) shown++;
       });
       blocks.forEach((b) => { b.hidden = !b.querySelector('.product:not([hidden])'); });
@@ -53,9 +91,11 @@
       apply();
     }));
     search?.addEventListener('input', apply);
+    if (search) search.value = new URLSearchParams(location.search).get('q') || '';
     const hash = location.hash.slice(1);
     const pre = chips.find((c) => c.dataset.cat === hash);
     if (pre) pre.click();
+    else apply();
   }
 
   // Prefill contact form from ?product= or ?topic=

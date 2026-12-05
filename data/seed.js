@@ -1,4 +1,5 @@
 // Default site content, taken from the original Andnet Solutions website.
+const { pillars, models } = require('./offerings');
 // Everything here can be edited from the admin portal at /admin.
 
 const p = (id, name, category, description, icon, featured = false, image = '') => ({
@@ -42,12 +43,12 @@ module.exports = {
     tagline: 'Solving problems, satisfying needs',
     logo: '/images/andnet-client-logo.webp',
     colors: {
-       navy: '#14586B',
-       slate: '#247588',
-       signal: '#EF694C',
-       mist: '#D7E8E5',
-       ink: '#183641',
-       paper: '#F7FAF3',
+       navy: '#075134',
+       slate: '#217044',
+       signal: '#008746',
+       mist: '#DDEFE1',
+       ink: '#153C28',
+       paper: '#EDF7EF',
     },
   },
 
@@ -140,12 +141,14 @@ module.exports = {
   ],
 
   productCategories: [
+    { id: 'solar', name: 'Solar power', icon: 'sun', intro: 'Panels, batteries, inverters, charge controllers, lighting and power accessories.' },
     { id: 'wireless', name: 'Wireless networking', icon: 'wifi', intro: 'Equipment to bring strong Wi‑Fi to every room, building and compound.' },
     { id: 'cctv', name: 'CCTV cameras', icon: 'cctv', intro: 'Cameras for every corner, light condition and distance.' },
     { id: 'security', name: 'Security systems', icon: 'shield-check', intro: 'Control who comes in and know the moment something goes wrong.' },
   ],
 
   products: [
+    ...models,
     p('wireless-routers', 'Wireless routers', 'wireless', 'The heart of your home or office network. Shares your internet connection to phones, laptops and TVs over Wi‑Fi and cable.', 'router', true, IMG.router),
     p('range-extenders', 'Wireless range extenders', 'wireless', 'Pushes Wi‑Fi into rooms and floors your router cannot reach, without running new cables.', 'wifi', false, IMG.rangeExtender),
     p('access-points', 'Wireless access points', 'wireless', 'Business-grade Wi‑Fi for offices, schools, hotels and lodges where many people connect at once.', 'rss', true, IMG.ap),
@@ -176,6 +179,8 @@ module.exports = {
     p('visitor-management', 'Visitor management systems', 'security', 'Register, badge and track visitors at schools, offices and gated premises.', 'id-card', false, IMG.visitor),
     p('emergency-comms', 'Emergency communication systems', 'security', 'Panic buttons, intercoms and alert systems so help is one press away.', 'phone-call', false, IMG.emergency),
   ],
+
+  pillars,
 
   about: {
     heading: 'A team you can call',

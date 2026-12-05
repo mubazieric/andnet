@@ -90,9 +90,24 @@ Icons: [Lucide](https://lucide.dev) (ISC licence). Fonts: Karla and Old Standard
 The public design includes locally hosted, optimised illustrative photography
 from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash
 License). Images are illustrative, not photographs of Andnet staff or specific
-products. All 27 catalogue products have their own unique, relevant photo in
+products. The original 27 catalogue products have their own unique, relevant photo in
 `public/images/products/`; no image is reused between products. The admin portal
 can replace any image with the business's own photographs.
+
+Six additional real-model reference listings use distinct product photographs
+from the manufacturers' current public product pages (checked 5 December 2026).
+Their exact page and image URLs are recorded in `data/offerings.js`. Images and
+trademarks belong to TP-Link/Tapo and Victron Energy. These listings explicitly
+require stock and price confirmation; they are not a claim of local inventory,
+authorised-dealer status or that each model is the newest release.
+
+The homepage follows the client's green CCTV / Internet / Solar structure.
+The slideshow order is logo, CCTV, Internet, Solar; it has manual controls,
+pause, focus/hover pausing and reduced-motion support. `/search?q=...` searches
+products, services and solutions on the server and works without JavaScript.
+Product/service/solution lists in the three-column overview are editable under
+the admin's Services section. Existing admin content is preserved by a one-time
+`_cisUpdate` migration.
 
 The active Andnet logo is supplied by the client. Optimised versions of the
 supplied artwork are in `public/images/andnet-client-logo.webp` and

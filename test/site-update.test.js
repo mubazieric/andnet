@@ -17,7 +17,7 @@ test('homepage includes solar and the client logo; all WhatsApp links use the ne
     const whatsapp = [...html.matchAll(/https:\/\/wa\.me\/(\d+)/g)].map((match) => match[1]);
     assert.ok(whatsapp.length > 0);
     assert.ok(whatsapp.every((number) => number === '256705196159'));
-    assert.equal((html.match(/andnet-client-logo\.webp/g) || []).length, html.includes('page-home') ? 4 : 2);
+    assert.equal((html.match(/src="\/images\/andnet-client-logo\.webp/g) || []).length, html.includes('page-home') ? 4 : 2);
     assert.ok(html.includes('andnet-icon.png'));
     assert.ok(!/<header[\s\S]*?tel:[\s\S]*?<\/header>/.test(html));
   }
@@ -34,13 +34,13 @@ test('client diagrams are uncropped and supported by accurate service explanatio
   for (const name of ['solar-system', 'internet-connections', 'cctv-remote-access']) {
     assert.ok(home.includes(`/images/${name}-diagram.webp`));
   }
-  assert.equal((home.match(/class="service-diagram"/g) || []).length, 3);
+  assert.deepEqual([...home.matchAll(/data-slide="([^"]+)"/g)].map((m) => m[1]), ['logo', 'cctv', 'internet', 'solar']);
   assert.ok(home.includes('Fibre, microwave &amp; broadband connections'));
   assert.ok(home.includes('without drawing on the batteries when solar output covers demand'));
   assert.ok(home.includes('At night or when sunlight is insufficient'));
   assert.ok(home.includes('Diagram percentages and appliances are illustrative'));
   assert.ok(home.includes('Remote viewing needs a working internet connection'));
-  assert.ok(home.includes('hero-brand-panel'));
+  assert.ok(home.includes('data-slider'));
 });
 
 test('existing saved content receives the update without losing custom content', () => {

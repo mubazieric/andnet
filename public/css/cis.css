@@ -1,0 +1,123 @@
+/* Client-requested green identity and CCTV / Internet / Solar hierarchy. */
+:root { --cream: #edf7ef; --mint: #ddf0e2; --lime: #d9ee95; --peach: #d3ead8; --header-h: 170px; }
+body { background: var(--cream); }
+.site-header { background: #008746; color: #fff; border-color: #05743c; }
+.header-inner { height: 112px; }
+.site-header .brand, .site-header .brand:hover { color: #fff; }
+.brand-lockup { display: grid; gap: .3rem; }
+.brand-lockup strong { font-size: clamp(1.1rem, 2.2vw, 1.65rem); line-height: 1.1; text-transform: uppercase; letter-spacing: .025em; }
+.brand-lockup > span { font-size: .86rem; line-height: 1.3; font-weight: 500; }
+.nav { gap: .75rem; }
+.site-header .nav a { color: #fff; font-size: 1.15rem; padding: .7rem 1.1rem; font-weight: 700; border: 1px solid #71bd88; border-radius: 999px; }
+.site-header .nav a:hover { background: #fff; color: #075134; }
+.secondary-bar { background: #fff; color: var(--navy); border-bottom: 1px solid #c4e4ce; }
+.secondary-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 58px; padding-block: .55rem; }
+.secondary-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.secondary-nav a { color: #075134; font-weight: 700; text-decoration: none; font-size: .94rem; }
+.secondary-nav a:hover, .secondary-nav a[aria-current] { text-decoration: underline; }
+.site-search { display: flex; flex: 0 1 340px; min-width: 235px; border: 1.5px solid #a9cfb5; background: #f1f8f2; border-radius: 999px; overflow: hidden; }
+.site-search input { min-width: 0; width: 100%; padding: .55rem .85rem; border: 0; background: transparent; font: inherit; font-size: .9rem; color: #153c28; }
+.site-search button { flex: none; display: grid; place-items: center; width: 44px; border: 0; background: #075134; color: #fff; cursor: pointer; }
+.site-search .icon { width: 20px; height: 20px; }
+.site-search:focus-within { outline: 3px solid #c0dd93; outline-offset: 2px; }
+.hero { background: #008746; padding-top: 3.5rem; padding-bottom: 7rem; min-height: 0; }
+.hero::before { opacity: .15; background-image: radial-gradient(#fff 1px, transparent 1.4px); }
+.hero-word { color: #ffffff0d; }
+.hero-blob { opacity: .15; }
+.hero-copy { color: #fff; }
+.hero h1 { color: #fff; font-size: clamp(3rem, 4.8vw, 4.8rem); max-width: 14ch; }
+.hero .lede, .hero-contact, .hero-scroll, .hero-kicker { color: #fff; }
+.hero-kicker b { color: #075134; background: #e1f2b6; }
+.hero-kicker::before { background: #d9ee95; }
+.hero-place { color: #075134; }
+.hero-place .icon { color: #008746; }
+.hero .btn-light { background: #fff; color: #075134; }
+.hero .btn-light:hover { background: #def0ba; color: #075134; }
+.hero .btn-outline-light { color: #fff; border-color: #fff; background: transparent; }
+.hero .btn-outline-light:hover { background: #075134; }
+.hero-contact .icon { color: #d9ee95; }
+.hero-scroll .icon { border-color: #b4e1bf; }
+.hero-slideshow { min-width: 0; position: relative; border-radius: 24px; padding: 16px; background: #fff; color: #153c28; box-shadow: 0 30px 70px -30px #003c22; }
+.slider-stage { height: 550px; }
+.hero-slide { height: 100%; display: flex; flex-direction: column; gap: .7rem; }
+.hero-slide[hidden], [data-slider-controls][hidden] { display: none; }
+.slide-image { flex: 1; min-height: 0; display: grid; place-items: center; background: #fff; border-radius: 12px; overflow: hidden; }
+.slide-image > img, .slide-image > .logo-img { width: 100%; height: 100%; max-width: none; max-height: 492px; object-fit: contain; padding: 0; transform: none; animation: none; }
+.slide-caption { margin: 0; padding: .5rem 0; font-weight: 700; font-size: .96rem; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: space-between; }
+.slide-caption a { font-size: .8rem; display: inline-flex; align-items: center; gap: .2rem; }
+.slide-caption a .icon { width: 16px; height: 16px; }
+.slider-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .45rem; border-top: 1px solid #e0eae2; padding-top: .75rem; margin-top: .5rem; }
+.slider-controls button { border: 1px solid #bad8c3; background: #f0f8f1; color: #075134; border-radius: 999px; min-width: 38px; min-height: 38px; padding: .4rem; font: 700 .85rem var(--sans); cursor: pointer; }
+.slider-controls button:hover, .slider-controls button[aria-current="true"] { background: #075134; color: #fff; }
+.slider-controls > button .icon { width: 20px; height: 20px; display: block; margin: auto; }
+.slider-dots { display: flex; gap: .35rem; }
+.slider-pause { padding-inline: .9rem !important; }
+.pillar-overview { padding: 4rem 0; background: #e3f2e5; }
+.pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.pillar-card { background: #fff; border: 1px solid #bfdcc7; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 34px -30px #075134; }
+.pillar-card > header { background: #008746; color: #fff; padding: 1.3rem 1.5rem; }
+.pillar-card > header > span { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.pillar-card h3 { margin: .25rem 0 0; font: 700 1.8rem var(--sans); }
+.pillar-card h3 a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .6rem; }
+.pillar-card h3 .icon { width: 28px; height: 28px; }
+.pillar-list { padding: 1.25rem 1.5rem 0; }
+.pillar-list h4 { color: #08713b; margin: 0 0 .5rem; font-size: 1.15rem; }
+.pillar-list ul { padding-left: 1.15rem; margin: 0; }
+.pillar-list a { color: #153c28; font-size: .96rem; text-decoration: none; }
+.pillar-list a:hover { text-decoration: underline; }
+.pillar-more { display: inline-flex; align-items: center; gap: .4rem; padding: 1.5rem; margin-top: auto; font-weight: 700; }
+.pillar-more .icon { width: 18px; height: 18px; }
+.service, .about, .catalog { background: #f6fbf6; }
+.service.service-alt { background: #e3f2e5; }
+.service.service-solar { background: #e9f4df; }
+.contact { background: #075134; }
+.contact-grid > *, .contact-side > *, .contact-list li > div { min-width: 0; }
+.contact-side { grid-template-columns: minmax(0, 1fr); }
+.contact-list a { overflow-wrap: anywhere; }
+.field input, .field select, .field textarea { min-width: 0; }
+.site-footer { background: #083b27; }
+.footer-map { background: #0d4c31; }
+.product-reference .product-media img { object-fit: contain; padding: 1rem; transform: none; background: #fff; }
+.model-note { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+.search-results { padding: 3rem 0 5rem; }
+.search-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.search-result { padding: 1.5rem; background: #fff; border: 1px solid #bfdcc7; border-radius: 15px; }
+.search-result h2 { font-size: 1.5rem; }
+.search-result > p:last-child { margin-bottom: 0; }
+@media (max-width: 1000px) {
+  :root { --header-h: 225px; }
+  .secondary-inner { flex-wrap: wrap; gap: .7rem; padding-block: .75rem; }
+  .site-search { flex-basis: 100%; }
+}
+@media (max-width: 900px) {
+  .header-inner { height: 96px; }
+  :root { --header-h: 220px; }
+  .site-header .nav { background: #075134; top: 96px; z-index: 5; }
+  .site-header .nav a { border: 0; border-radius: 0; }
+  .site-header .bars, .site-header .bars::before, .site-header .bars::after { background: #fff; }
+  .hero-grid { gap: 2.5rem; }
+  .hero-slideshow { width: 100%; max-width: 620px; margin: auto; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .brand-lockup strong { font-size: 1.1rem; }
+}
+@media (max-width: 560px) {
+  :root { --header-h: 245px; }
+  .brand-lockup { max-width: 190px; }
+  .brand-lockup strong { font-size: 1rem; }
+  .brand-lockup > span { font-size: .73rem; }
+  .header-inner { gap: .7rem; }
+  .site-header .logo-img { height: 70px; }
+  .site-header .brand { gap: .55rem; }
+  .menu-btn { flex: none; width: 40px; }
+  .secondary-nav { gap: .4rem 1rem; }
+  .secondary-nav a { font-size: .85rem; }
+  .hero { padding-top: 2.5rem; }
+  .hero h1 { font-size: 3rem; }
+  .hero-slideshow { padding: 10px; border-radius: 16px; }
+  .slider-stage { height: 410px; }
+  .slide-image > img, .slide-image > .logo-img { max-height: 348px; }
+  .slide-caption { font-size: .85rem; }
+  .slider-controls { gap: .3rem; }
+  .slider-controls button { min-width: 34px; min-height: 38px; }
+  .search-result-grid { grid-template-columns: 1fr; }
+}
