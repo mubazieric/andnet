@@ -6,17 +6,18 @@ const { seed, updatedContent } = require('../lib/store');
 const { models } = require('../data/offerings');
 const render = require('../lib/render');
 
-test('compact menu keeps CCTV, Internet and Solar first, with search and other links available', () => {
+test('visible horizontal navigation keeps CCTV, Internet and Solar first, with search and secondary links available', () => {
   const html = render.home(seed);
-  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]).slice(0, 3), ['CCTV', 'Internet', 'Solar']);
+  const nav = html.match(/<nav class="offering-nav"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...nav.matchAll(/data-offering-link="([^"]+)"/g)].map((m) => m[1]), ['cctv', 'internet', 'solar']);
   for (const text of ['Products', 'Services', 'Solutions', 'Online marketing', 'Contact us']) assert.ok(html.includes(`>${text}</a>`));
   assert.ok(html.includes('action="/search"'));
   assert.ok(html.includes('--signal:#008746'));
   assert.ok(html.includes('brand-lockup'));
   assert.ok(html.includes('id="services"'));
   assert.ok(html.includes('id="solutions"'));
-  assert.equal((html.match(/class="pillar-card"/g) || []).length, 3);
+  assert.equal((html.match(/class="solution-picture"/g) || []).length, 3);
+  assert.ok(!html.includes('class="pillar-list"'));
 });
 
 test('site search matches all three pillars, reference models, spelling variants and empty states safely', () => {

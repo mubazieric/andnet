@@ -23,7 +23,7 @@ test('old CCTV wall and category images are gone from all homepage placements', 
   const html = render.home(c);
   assert.ok(!html.includes('/images/security.webp'));
   assert.ok(!html.includes('/images/camera.webp'));
-  const service = html.match(/<section class="service[^>]* id="cctv">[\s\S]*?<\/section>/)[0];
+  const service = html.match(/<section class="service[^>]* id="cctv"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.ok(service.includes('class="service-photo service-photo-client"'));
   assert.ok(service.includes('/images/products/client-hd-cameras.webp'));
   const slide = html.match(/data-slide="cctv"[\s\S]*?<\/div>\s*<\/div>/)[0];

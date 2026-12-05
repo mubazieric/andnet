@@ -1,4 +1,44 @@
 (() => {
+  // Visible, working CCTV / Internet / Solar navigation. Normal links work without JS.
+  const offeringLinks = [...document.querySelectorAll('[data-offering-link]')];
+  const setOfferingActive = (id) => offeringLinks.forEach((link) => {
+    if (link.dataset.offeringLink === id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  const offeringFromHash = () => {
+    const id = location.hash.slice(1).replace(/-products$/, '');
+    return id === 'wireless' ? 'internet' : id;
+  };
+  offeringLinks.forEach((link) => link.addEventListener('click', () => {
+    const id = link.dataset.offeringLink;
+    setOfferingActive(id);
+    // A catalogue group may be hidden by a previous filter, even when the hash is unchanged.
+    const category = id === 'internet' ? 'wireless' : id;
+    [...document.querySelectorAll('.chip[data-cat]')].find((chip) => chip.dataset.cat === category)?.click();
+  }));
+  window.addEventListener('hashchange', () => setOfferingActive(offeringFromHash()));
+  setOfferingActive(offeringFromHash());
+  const header = document.querySelector('[data-header]');
+  if (header && window.ResizeObserver) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--header-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    }).observe(header);
+  }
+  const hero = document.querySelector('[data-slider]');
+  const syncHeroOffering = () => {
+    if (hero && hero.getBoundingClientRect().bottom > (header?.getBoundingClientRect().height || 0)) {
+      setOfferingActive(hero.querySelector('.is-active')?.dataset.slide);
+    }
+  };
+  document.addEventListener('andnet:slidechange', syncHeroOffering);
+  if (window.IntersectionObserver) {
+    const sections = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      if (visible.length) setOfferingActive(visible[0].target.dataset.offeringSection);
+    }, { rootMargin: '-25% 0px -45% 0px' });
+    document.querySelectorAll('[data-offering-section]').forEach((section) => sections.observe(section));
+    if (hero) new IntersectionObserver(syncHeroOffering).observe(hero);
+  }
   // Reveal only when supported and requested; a no-JS visitor still sees all content.
   if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const targets = [...document.querySelectorAll('[data-reveal]')];
@@ -26,6 +66,9 @@
     nav.addEventListener('click', (ev) => {
       if (ev.target.closest('a')) { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }
     });
+    offeringLinks.forEach((link) => link.addEventListener('click', () => {
+      btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open');
+    }));
     document.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
         btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); btn.focus();
@@ -55,15 +98,19 @@
     };
     chips.forEach((ch) => ch.addEventListener('click', () => {
       cat = ch.dataset.cat;
+      setOfferingActive(cat === 'wireless' ? 'internet' : cat);
       chips.forEach((x) => x.setAttribute('aria-pressed', String(x === ch)));
       apply();
     }));
     search?.addEventListener('input', apply);
     if (search) search.value = new URLSearchParams(location.search).get('q') || '';
-    const hash = location.hash.slice(1);
-    const pre = chips.find((c) => c.dataset.cat === hash);
-    if (pre) pre.click();
-    else apply();
+    const syncCategoryHash = () => {
+      const pre = chips.find((c) => c.dataset.cat === location.hash.slice(1));
+      if (pre) pre.click();
+      else apply();
+    };
+    window.addEventListener('hashchange', syncCategoryHash);
+    syncCategoryHash();
   }
 
   // Prefill contact form from ?product= or ?topic=

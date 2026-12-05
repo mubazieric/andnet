@@ -26,6 +26,9 @@
         slide.inert = i !== current; // Fading-out links must not receive focus or clicks.
       });
       dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+      if (env.CustomEvent && doc.dispatchEvent) {
+        doc.dispatchEvent(new env.CustomEvent('andnet:slidechange', { detail: { id: slides[current].dataset.slide } }));
+      }
       if (announce) status.textContent = slides[current].getAttribute('aria-label');
     };
     const schedule = () => {

@@ -1,0 +1,58 @@
+/* Andie's 10:36–10:51 PM revision: visible navigation and pictures before lists. */
+:root { --header-h: 156px; }
+.offering-nav { background: #075134; border-top: 1px solid #ffffff25; }
+.offering-nav > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 60px; gap: .6rem; }
+.offering-nav a { position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; min-width: 0; color: #fff; text-decoration: none; font-size: 1.05rem; font-weight: 700; transition: background .25s ease, color .25s ease; }
+.offering-nav a .icon { width: 23px; height: 23px; flex: none; }
+.offering-nav a::after { content: ""; position: absolute; inset: auto 15% 0; height: 4px; border-radius: 4px 4px 0 0; background: #d9ee95; transform: scaleX(0); transition: transform .3s ease; }
+.offering-nav a:hover, .offering-nav a[aria-current] { color: #e5f6b6; background: #ffffff0e; }
+.offering-nav a:hover::after, .offering-nav a[aria-current]::after { transform: scaleX(1); }
+.offering-nav a:focus-visible { outline: 3px solid #d9ee95; outline-offset: -4px; }
+.site-header .nav { top: calc(100% + 60px); }
+.section-nav { background: #e3f2e5; border-bottom: 1px solid #bfdcc7; }
+.section-nav > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.section-nav a { display: flex; align-items: center; justify-content: center; padding: 1.2rem .4rem; min-height: 58px; color: #075134; text-decoration: none; font-weight: 700; border-bottom: 3px solid transparent; transition: border-color .2s ease, background .2s ease; }
+.section-nav a:hover, .section-nav a:focus-visible { background: #d3ead8; border-bottom-color: #075134; }
+.product-highlights { padding-block: 2rem 3rem; }
+.offering-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.offering-highlight { min-width: 0; display: flex; flex-direction: column; }
+.offering-heading { text-align: center; padding: .5rem 0 1.2rem; }
+.offering-heading h2 { font: 700 1.8rem/1.1 var(--sans); color: #075134; margin: 0 0 .35rem; }
+.offering-heading p { margin: 0; font-weight: 600; color: #365b44; }
+.offering-highlight .product { flex: 1; }
+.offering-more { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: 1rem .25rem; font-weight: 700; font-size: .9rem; color: #075134; }
+.offering-more .icon { width: 18px; height: 18px; }
+.offering-highlight:target .offering-heading { border-radius: 12px; background: #ddf0e2; }
+.service-text-only .service-grid { grid-template-columns: minmax(0, 1fr); }
+.service-text-only .service-head { position: static; max-width: 900px; }
+.service-text-only .service-explanation dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.solution-pictures { background: #e3f2e5; padding-block: 3.5rem; }
+.solution-picture-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.solution-picture { min-width: 0; padding: 1.25rem; background: #fff; border: 1px solid #bfdcc7; border-radius: 22px; text-align: center; }
+.solution-diagram { display: grid; place-items: center; height: 300px; background: #fff; }
+.solution-diagram img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.solution-picture h3 { font: 700 1.5rem/1.1 var(--sans); margin: 1.3rem 0 .4rem; color: #075134; }
+.solution-picture p { color: #365b44; margin: 0 0 1.2rem; font-weight: 600; }
+.solution-picture .btn { font-size: .85rem; }
+@media (max-width: 1000px) {
+  .offering-product-grid, .solution-picture-grid { gap: 1rem; }
+  .offering-highlight .product-heading, .offering-highlight .product-offer-details { padding-inline: 1rem; }
+}
+@media (max-width: 900px) {
+  :root { --header-h: 206px; }
+  .service-text-only .service-explanation dl { grid-template-columns: 1fr; gap: .7rem; }
+}
+@media (max-width: 700px) {
+  .offering-product-grid, .solution-picture-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .offering-highlight .product { min-height: 530px; }
+  .solution-diagram { height: 320px; }
+}
+@media (max-width: 400px) {
+  .offering-nav > .wrap { gap: .1rem; }
+  .offering-nav a { gap: .35rem; font-size: .9rem; }
+  .offering-nav a .icon { width: 18px; height: 18px; }
+  .section-nav a { font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offering-nav a, .offering-nav a::after, .section-nav a { transition: none; }
+}

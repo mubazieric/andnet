@@ -2,6 +2,11 @@
 
 ## December 5 client revision
 
+Latest layout: [10:36–10:51 PM feedback](docs/late-feedback-2026-12-05.md).
+Primary offering links are visible below search; Products/Services/Solutions
+sit below the hero. Featured product photos come first. The earlier text-list
+overview and generic Internet cable photo are no longer rendered.
+
 Image follow-up: see [the WhatsApp image-request audit](docs/client-feedback-audit.md).
 The catalogue now has 25 ranges using 22 supplied photos: Andie explicitly
 reused three photos for DVR systems, NVR systems and solar CCTV cameras.

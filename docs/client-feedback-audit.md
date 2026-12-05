@@ -1,6 +1,7 @@
 # Andie image-request audit
 
 Source: Andie EU Client WhatsApp chat, December 5, 2026, through 8:17 PM.
+Later layout requests are tracked in [the late-feedback audit](late-feedback-2026-12-05.md).
 Re-read captions **and quoted-message assignments**, not just the media gallery.
 The original 22 supplied product photos serve **25 requested product ranges**.
 Three duplicates below are deliberate instructions from Andie.

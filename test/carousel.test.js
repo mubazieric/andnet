@@ -29,6 +29,7 @@ function fixture({ reduced = false, autoplay = true, interval = '6' } = {}) {
   const stage = new Element(), pause = new Element(), status = new Element(), controls = new Element();
   const slides = Array.from({ length: 4 }, (_, i) => {
     const el = new Element();
+    el.dataset = { slide: ['logo', 'cctv', 'internet', 'solar'][i] };
     el.setAttribute('aria-label', `Slide ${i + 1}`);
     return el;
   });
@@ -45,10 +46,12 @@ function fixture({ reduced = false, autoplay = true, interval = '6' } = {}) {
   })[s];
   motion.matches = reduced;
   doc.hidden = false;
+  doc.dispatchEvent = (event) => { doc.emit(event.type, event); return true; };
   const timers = new Map();
   let nextId = 0;
   const env = {
     document: doc, matchMedia: () => motion, queueMicrotask: (fn) => fn(),
+    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
     setTimeout: (fn, ms) => { const id = ++nextId; timers.set(id, { fn, ms }); return id; },
     clearTimeout: (id) => timers.delete(id),
   };
@@ -182,7 +185,7 @@ test('server renders full-width artwork, CTA trays, dots and a usable no-JS firs
   assert.equal((html.match(/class="slide-action"/g) || []).length, 4);
   assert.ok(html.includes('data-slider-transition="3000"'));
   assert.ok(html.includes('data-slider-interval="6"'));
-  assert.ok(html.includes('/js/carousel.js?v=20'));
+  assert.ok(html.includes('/js/carousel.js?v=22'));
   assert.ok(html.includes('/css/carousel.css?v=17'));
   assert.ok(!html.includes('class="wrap hero-grid"'));
   assert.equal((html.match(/ hidden inert/g) || []).length, 3);
@@ -220,4 +223,12 @@ test('restoring 6 seconds updates saved content once and preserves subsequent ad
   assert.equal(next.slideshow.autoplay, false);
   next.slideshow.interval = '10';
   assert.equal(updatedContent(next).slideshow.interval, '10');
+});
+
+test('slide changes announce the current offering to the visible navigation', () => {
+  const f = fixture(), seen = [];
+  f.doc.addEventListener('andnet:slidechange', (event) => seen.push(event.detail.id));
+  f.tick(); f.tick(); f.tick(); f.tick();
+  assert.deepEqual(seen, ['cctv', 'internet', 'solar', 'logo']);
+  f.carousel.destroy();
 });
