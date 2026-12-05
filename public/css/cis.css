@@ -1,7 +1,7 @@
 /* Client-requested green identity and CCTV / Internet / Solar hierarchy. */
 :root { --cream: #edf7ef; --mint: #ddf0e2; --lime: #d9ee95; --peach: #d3ead8; --header-h: 170px; }
 body { background: var(--cream); }
-.site-header { background: #008746; color: #fff; border-color: #05743c; }
+.site-header { background: var(--signal); color: #fff; border-color: #05743c; }
 .header-inner { height: 112px; }
 .site-header .brand, .site-header .brand:hover { color: #fff; }
 .brand-lockup { display: grid; gap: .3rem; }
@@ -20,7 +20,7 @@ body { background: var(--cream); }
 .site-search button { flex: none; display: grid; place-items: center; width: 44px; border: 0; background: #075134; color: #fff; cursor: pointer; }
 .site-search .icon { width: 20px; height: 20px; }
 .site-search:focus-within { outline: 3px solid #c0dd93; outline-offset: 2px; }
-.hero { background: #008746; padding-top: 3.5rem; padding-bottom: 7rem; min-height: 0; }
+.hero { background: var(--signal); padding-top: 3.5rem; padding-bottom: 7rem; min-height: 0; }
 .hero::before { opacity: .15; background-image: radial-gradient(#fff 1px, transparent 1.4px); }
 .hero-word { color: #ffffff0d; }
 .hero-blob { opacity: .15; }
@@ -55,7 +55,7 @@ body { background: var(--cream); }
 .pillar-overview { padding: 4rem 0; background: #e3f2e5; }
 .pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .pillar-card { background: #fff; border: 1px solid #bfdcc7; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 34px -30px #075134; }
-.pillar-card > header { background: #008746; color: #fff; padding: 1.3rem 1.5rem; }
+.pillar-card > header { background: var(--signal); color: #fff; padding: 1.3rem 1.5rem; }
 .pillar-card > header > span { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
 .pillar-card h3 { margin: .25rem 0 0; font: 700 1.8rem var(--sans); }
 .pillar-card h3 a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .6rem; }

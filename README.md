@@ -106,8 +106,20 @@ The slideshow order is logo, CCTV, Internet, Solar; it has manual controls,
 pause, focus/hover pausing and reduced-motion support. `/search?q=...` searches
 products, services and solutions on the server and works without JavaScript.
 Product/service/solution lists in the three-column overview are editable under
-the admin's Services section. Existing admin content is preserved by a one-time
+the admin's Products / Services / Solutions section. Existing admin content is preserved by a one-time
 `_cisUpdate` migration.
+
+The green backoffice now has separate **Products / Services / Solutions** and
+**Homepage & slideshow** editors. The overview lists are edited in the former;
+the latter controls the three images/captions, autoplay and slide duration while
+keeping the logo first. Product editing supports category filters, manufacturer
+reference status/source links, and explicit availability. **Website search**
+provides a public-search test form.
+
+Run `npm test` for regression checks. For isolated backoffice UI testing, run
+`node test/admin-fixture.js` and open `http://localhost:3185/admin`. This fixture
+binds only to loopback and stores all test edits in memory, with no production
+credentials or data; it is never loaded by `server.js`.
 
 The active Andnet logo is supplied by the client. Optimised versions of the
 supplied artwork are in `public/images/andnet-client-logo.webp` and

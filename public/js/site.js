@@ -7,7 +7,8 @@
     const pause = slider.querySelector('[data-slide-pause]');
     const status = slider.querySelector('[data-slide-status]');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let current = 0, paused = motion.matches, timer = null, hover = false;
+    const seconds = Math.min(30, Math.max(3, Number(slider.dataset.sliderInterval) || 7));
+    let current = 0, paused = motion.matches || slider.dataset.sliderAutoplay === 'false', timer = null, hover = false;
     const show = (index, announce = false) => {
       current = (index + slides.length) % slides.length;
       slides.forEach((s, i) => { s.hidden = i !== current; });
@@ -19,7 +20,7 @@
       pause.textContent = paused ? 'Play' : 'Pause';
       pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
       if (!paused && !hover && !document.hidden && !slider.contains(document.activeElement)) {
-        timer = setInterval(() => show(current + 1), 7000);
+        timer = setInterval(() => show(current + 1), seconds * 1000);
       }
     };
     const manual = (index) => { paused = true; show(index, true); schedule(); };

@@ -68,6 +68,17 @@ module.exports = {
     nodes: ['Home', 'Office', 'School', 'Shop', 'Camera', 'Gate'],
   },
 
+  slideshow: {
+    autoplay: true,
+    interval: '7',
+    cctvImage: '/images/cctv-remote-access-diagram.webp',
+    internetImage: '/images/internet-connections-diagram.webp',
+    solarImage: '/images/solar-system-diagram.webp',
+    cctvCaption: 'CCTV installation & remote access',
+    internetCaption: 'Internet connections',
+    solarCaption: 'Solar power & battery backup',
+  },
+
   promises: [
     { icon: 'clipboard-list', title: 'Free site survey', text: 'We visit, measure signal and plan the setup before you spend anything.' },
     { icon: 'life-buoy', title: 'Free after-installation support', text: 'Questions and fixes after we install your internet are on us.' },

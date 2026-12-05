@@ -50,6 +50,11 @@
 
   const markDirty = () => { dirty = true; $('#savebar').hidden = false; };
   const markClean = () => { dirty = false; $('#savebar').hidden = true; };
+  function syncBrand() {
+    const value = saved?.brand?.logo || '/images/andnet-client-logo.webp';
+    const src = /^(\/media\/[a-z0-9]+|\/images\/[a-z0-9/_-]+\.(webp|png|jpg|jpeg|svg)|https?:\/\/[^\s"'<>]+)$/i.test(value) ? value : '/images/andnet-client-logo.webp';
+    document.querySelectorAll('.admin-logo').forEach((img) => { img.src = src; img.alt = `${saved?.brand?.name || 'Andnet Solutions'} logo`; });
+  }
 
   // ---------- field types ----------
   const F = {
@@ -119,19 +124,29 @@
     list: (f, obj) => {
       const box = h('div');
       const arr = () => { let a = getPath(obj, f.key); if (!Array.isArray(a)) { a = []; setPath(obj, f.key, a); } return a; };
-      let filter = '';
+      let filter = '', category = '';
       const openSet = new Set();
       const tools = h('div', { class: 'list-tools' },
-        f.searchable ? h('input', { type: 'search', placeholder: `Search ${f.label.toLowerCase()}`, oninput: (e) => { filter = e.target.value.toLowerCase(); draw(); } }) : null,
-        h('button', { type: 'button', class: 'b b-primary', onclick: () => { const it = f.newItem ? f.newItem() : {}; arr().unshift(it); openSet.clear(); openSet.add(it); markDirty(); draw(); } }, ico('plus'), f.addLabel || 'Add'));
+        f.searchable ? h('input', { type: 'search', 'aria-label': `Search ${f.label.toLowerCase()}`, placeholder: `Search ${f.label.toLowerCase()}`, oninput: (e) => { filter = e.target.value.toLowerCase(); draw(); } }) : null,
+        f.categoryFilter ? h('select', { 'aria-label': 'Filter products by category', onchange: (e) => { category = e.target.value; draw(); } }, h('option', { value: '' }, 'All categories'), catOptions().map((c) => h('option', { value: c.value }, c.label))) : null,
+        h('button', { type: 'button', class: 'b b-primary', onclick: () => {
+          const it = f.newItem ? f.newItem() : {};
+          if (f.categoryFilter && category) it.category = category;
+          filter = '';
+          const search = tools.querySelector('input[type="search"]');
+          if (search) search.value = '';
+          arr().unshift(it); openSet.clear(); openSet.add(it); markDirty(); draw();
+        } }, ico('plus'), f.addLabel || 'Add'));
       const items = h('div');
       const draw = () => {
         items.replaceChildren();
         const a = arr();
         if (!a.length) items.append(h('p', { class: 'empty' }, f.emptyText || 'Nothing here yet. Add the first one.'));
+        let shown = 0;
         a.forEach((it, i) => {
           const title = f.title(it);
-          if (filter && !JSON.stringify(it).toLowerCase().includes(filter)) return;
+          if ((filter && !JSON.stringify(it).toLowerCase().includes(filter)) || (category && it.category !== category)) return;
+          shown++;
           const sum = h('summary', {}, f.thumb ? f.thumb(it) : null, h('span', {}, title || 'Untitled'), f.meta ? h('span', { class: 'meta' }, f.meta(it)) : null, f.badge?.(it) ? h('span', { class: 'star' }, f.badge(it)) : null);
           const body = h('div', { class: 'item-body' });
           const det = h('details', { class: 'item', open: openSet.has(it), ontoggle: (e) => { e.target.open ? openSet.add(it) : openSet.delete(it); if (e.target.open && !body.childElementCount) fill(); } }, sum, body);
@@ -147,6 +162,7 @@
           if (det.open) fill();
           items.append(det);
         });
+        if (a.length && !shown) items.append(h('p', { class: 'empty' }, 'No matching items. Try another search or category.'));
       };
       draw();
       box.append(tools, items);
@@ -162,19 +178,22 @@
   const SECTIONS = [
     { id: 'dashboard', label: 'Overview', icon: 'layout-dashboard', view: viewDashboard },
     { id: 'messages', label: 'Messages', icon: 'inbox', view: viewMessages },
-    { group: 'Website content' },
-    { id: 'products', label: 'Products', icon: 'package', intro: 'Everything in the catalogue. Products marked "Show on homepage" appear in the Popular right now section.', cards: [
-      { fields: [{ key: 'products', type: 'list', label: 'Products', searchable: true, addLabel: 'Add product',
+    { group: 'CCTV · Internet · Solar' },
+    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar products. Featured reference models appear in the homepage model showcase; when none are featured, other featured products are used. Only mark availability confirmed after checking stock.', cards: [
+      { fields: [{ key: 'products', type: 'list', label: 'Products', searchable: true, categoryFilter: true, addLabel: 'Add product',
         title: (p) => p.name, meta: (p) => (draft.productCategories.find((c) => c.id === p.category) || {}).name || 'No category',
-        badge: (p) => (p.featured ? 'On homepage' : ''),
+        badge: (p) => [p.featured ? 'Featured' : '', p.reference ? 'Reference model' : ''].filter(Boolean).join(' · '),
         thumb: (p) => h('span', { class: 'thumb', style: p.image ? { backgroundImage: `url("${p.image}")` } : {} }, p.image ? null : ico(p.icon || 'package')),
-        newItem: () => ({ id: 'product-' + Date.now().toString(36), name: 'New product', category: draft.productCategories[0]?.id || '', description: '', icon: 'package', image: '', price: '', featured: false }),
+        newItem: () => ({ id: 'product-' + Date.now().toString(36), name: 'New product', category: draft.productCategories[0]?.id || '', description: '', icon: 'package', image: '', price: '', featured: false, reference: false, availability: 'on-request', source: '' }),
         fields: [
           { key: 'name', label: 'Product name' },
           { key: 'category', label: 'Category', type: 'select', options: catOptions },
           { key: 'description', label: 'Short description', type: 'textarea', rows: 3 },
           { key: 'price', label: 'Price', placeholder: 'e.g. UGX 250,000', help: 'Leave empty to show "Price on request".' },
-          { key: 'image', label: 'Photo', type: 'image', help: 'A clear product photo, ideally landscape. Without a photo, the icon is shown.' },
+          { key: 'image', label: 'Photo', type: 'image', help: 'Use the correct product photo. Manufacturer reference images are displayed uncropped. Without a custom image, a relevant fallback illustration is used.' },
+          { key: 'reference', label: 'Manufacturer reference model (not a stock guarantee)', type: 'bool' },
+          { key: 'source', label: 'Manufacturer product page', placeholder: 'https://…', help: 'Shown as Manufacturer details for reference models.' },
+          { key: 'availability', label: 'Availability', type: 'select', options: [{ value: 'on-request', label: 'Confirm stock and pricing on request' }, { value: 'in-stock', label: 'Availability confirmed by Andnet' }, { value: 'out-of-stock', label: 'Currently unavailable' }] },
           { key: 'icon', label: 'Icon', type: 'icon' },
           { key: 'featured', label: 'Show on homepage', type: 'bool' },
         ] }] },
@@ -185,24 +204,35 @@
         newItem: () => ({ id: 'category-' + Date.now().toString(36), name: 'New category', icon: 'package', intro: '' }),
         fields: [{ key: 'name', label: 'Category name' }, { key: 'intro', label: 'One-line description', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'id', label: 'Link name', help: 'Used in the web address, e.g. /products#cctv. Lowercase letters and dashes only. Changing it unlinks products in this category.' }] }] },
     ] },
-    { id: 'services', label: 'Services', icon: 'briefcase', intro: 'The service sections on the homepage, with the steps of how you work.', cards: [
+    { id: 'offerings', label: 'Products / Services / Solutions', icon: 'columns-3', intro: 'The three-column overview below the slideshow. Keep the main offerings as CCTV, Internet and Solar. These lists are included in site search.', cards: [
       { fields: [{ key: 'pillars', type: 'list', label: 'CCTV / Internet / Solar overview', addLabel: 'Add offering', title: (p) => p.title,
         newItem: () => ({ id: 'offering', title: 'New offering', promise: '', icon: 'package', category: '', products: [], services: [], solutions: [] }),
-        fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID' }, { key: 'category', label: 'Product category ID' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
+        fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID', help: 'Keep cctv, internet or solar to match the primary menu.' }, { key: 'category', label: 'Product category ID', help: 'Use cctv, wireless or solar to open the matching catalogue group.' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
+    ] },
+    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Detailed service descriptions and installation steps. CCTV, Internet and Solar appear first; online marketing remains a secondary offering.', cards: [
       { fields: [{ key: 'services', type: 'list', label: 'Services', addLabel: 'Add service', title: (s) => s.title, thumb: (s) => h('span', { class: 'thumb' }, ico(s.icon || 'check')),
         newItem: () => ({ id: 'service-' + Date.now().toString(36), icon: 'check', title: 'New service', summary: '', steps: [], image: '' }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'steps', label: 'Steps or offers', type: 'strings', addLabel: 'Add step', help: 'Steps containing the word "Free" get a Free tag.' }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
     ] },
-    { id: 'hero', label: 'Homepage top', icon: 'panel-top', intro: 'The first thing visitors see.', cards: [
+    { group: 'Website presentation' },
+    { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Edit the introduction and slideshow. Slide order remains Logo → CCTV → Internet → Solar. The first slide uses the logo from Brand & colours.', cards: [
       { fields: [
         { key: 'hero.heading', label: 'Headline' },
         { key: 'hero.subheading', label: 'Intro text', type: 'textarea' },
         { key: 'hero.primaryCta', label: 'Main button text', help: 'Scrolls to the contact form.' },
         { key: 'hero.secondaryCta', label: 'Second button text', help: 'Opens the products page.' },
-        { key: 'hero.nodes', label: 'Places on the signal diagram', type: 'strings', max: 6, addLabel: 'Add place', help: 'Up to 6. These get matching icons: Home, Office, School, Shop, Camera, Gate, Hotel, Farm, Hospital, Church, Bank, Phone.' },
       ] },
+      { title: 'Slideshow playback', help: 'Visitors can pause or select slides. Automatic rotation is disabled for visitors who request reduced motion.', fields: [
+        { key: 'slideshow.autoplay', label: 'Rotate slides automatically', type: 'bool' },
+        { key: 'slideshow.interval', label: 'Time per slide', type: 'select', options: ['5', '7', '10', '15'].map((n) => ({ value: n, label: `${n} seconds` })) },
+      ] },
+      ...['cctv', 'internet', 'solar'].map((id, i) => ({ title: `Slide ${i + 2}: ${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)}`, fields: [
+        { key: `slideshow.${id}Image`, label: 'Slide image', type: 'image', help: 'The full image is shown without cropping. Clear text is important for diagrams. Removing a custom image restores the original supplied diagram.' },
+        { key: `slideshow.${id}Caption`, label: 'Slide caption / image description', help: 'Also used as the accessible image description.' },
+      ] })),
     ] },
-    { id: 'promises', label: 'Free promises', icon: 'badge-check', intro: 'The strip of guarantees right under the top section.', cards: [
+    { id: 'search', label: 'Website search', icon: 'search', view: viewSearch },
+    { id: 'promises', label: 'Free promises', icon: 'badge-check', intro: 'The promises strip below the three-column overview.', cards: [
       { fields: [{ key: 'promises', type: 'list', label: 'Promises', addLabel: 'Add promise', title: (p) => p.title, thumb: (p) => h('span', { class: 'thumb' }, ico(p.icon || 'check')),
         newItem: () => ({ icon: 'check', title: 'New promise', text: '' }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
@@ -223,26 +253,26 @@
     ] },
     { id: 'contact', label: 'Contact details', icon: 'phone', intro: 'Shown in the contact section, footer and on WhatsApp buttons.', cards: [
       { fields: [
-        { key: 'contact.phones', label: 'Phone numbers', type: 'strings', addLabel: 'Add number', help: 'The first number appears in the top menu.' },
+        { key: 'contact.phones', label: 'Phone numbers', type: 'strings', addLabel: 'Add number', help: 'Shown under Contact us and in the footer, not in the header.' },
          { key: 'contact.whatsapp', label: 'WhatsApp number', help: 'With country code, digits only, e.g. 256705196159.' },
         { key: 'contact.email', label: 'Email' },
         { key: 'contact.address', label: 'Street address' },
         { key: 'contact.city', label: 'Town and region' },
         { key: 'contact.hours', label: 'Opening hours', placeholder: 'Mon – Sat, 08:00 – 17:30' },
-        { key: 'contact.mapQuery', label: 'Map location', help: 'Address or place name to show on the Google map. Leave empty to hide the map.' },
+        { key: 'contact.mapQuery', label: 'Footer map location', help: 'Address or place name for the footer map. Leave empty to hide it.' },
       ] },
       { title: 'Contact section text', fields: [{ key: 'cta.heading', label: 'Heading' }, { key: 'cta.text', label: 'Text', type: 'textarea', rows: 3 }, { key: 'cta.button', label: 'Button text on the products page' }] },
     ] },
     { id: 'brand', label: 'Brand & colours', icon: 'palette', cards: [
       { fields: [
         { key: 'brand.name', label: 'Business name' },
-        { key: 'brand.tagline', label: 'Tagline', help: 'Shown in the footer.' },
+        { key: 'brand.tagline', label: 'Tagline', help: 'Shown immediately below the business name in the header, and in the footer.' },
         { key: 'brand.logo', label: 'Logo', type: 'image', help: 'Upload a replacement logo for the public website. Without an upload, the supplied Andnet logo is shown.' },
       ] },
-      { title: 'Theme colours', help: 'Taken from your original website. Changes apply everywhere on the site.', colors: true, fields: [
-        { key: 'brand.colors.navy', label: 'Navy (header, hero, buttons)', type: 'color' },
-        { key: 'brand.colors.slate', label: 'Slate (secondary)', type: 'color' },
-        { key: 'brand.colors.signal', label: 'Signal blue (accents)', type: 'color' },
+      { title: 'Green website theme', help: 'Defaults match the CCTV / Internet / Solar design. Edit the public website colours here; the backoffice retains its consistent green interface.', colors: true, fields: [
+        { key: 'brand.colors.navy', label: 'Forest green (headings and buttons)', type: 'color' },
+        { key: 'brand.colors.slate', label: 'Secondary green (links)', type: 'color' },
+        { key: 'brand.colors.signal', label: 'Primary green (header, hero and category bars)', type: 'color' },
         { key: 'brand.colors.mist', label: 'Mist (soft text on dark)', type: 'color' },
         { key: 'brand.colors.ink', label: 'Ink (text and footer)', type: 'color' },
         { key: 'brand.colors.paper', label: 'Paper (light backgrounds)', type: 'color' },
@@ -255,7 +285,7 @@
         { key: 'seo.ogImage', label: 'Sharing image', type: 'image', help: '1200 × 630 pixels works best.' },
       ] },
       { title: 'Social media', help: 'Full links, e.g. https://facebook.com/andnetsolutions. Empty ones are hidden.', fields: ['facebook', 'instagram', 'x', 'tiktok', 'linkedin', 'youtube'].map((k) => ({ key: `social.${k}`, label: k === 'x' ? 'X (Twitter)' : k[0].toUpperCase() + k.slice(1) })) },
-      { title: 'Newsletter sign-up', fields: [{ key: 'newsletter.enabled', label: 'Show newsletter sign-up in the footer', type: 'bool' }, { key: 'newsletter.heading', label: 'Heading' }, { key: 'newsletter.text', label: 'Text' }] },
+      { title: 'Newsletter sign-up', fields: [{ key: 'newsletter.enabled', label: 'Show newsletter sign-up under Contact us', type: 'bool' }, { key: 'newsletter.heading', label: 'Heading' }, { key: 'newsletter.text', label: 'Text' }] },
     ] },
     { group: 'Settings' },
     { id: 'subscribers', label: 'Subscribers', icon: 'users', view: viewSubscribers },
@@ -286,11 +316,28 @@
         h('a', { class: 'stat', href: '#products' }, h('strong', {}, String(s.products)), h('span', {}, 'Products')),
         h('a', { class: 'stat', href: '#subscribers' }, h('strong', {}, String(s.subscribers)), h('span', {}, 'Newsletter subscribers')),
         h('a', { class: 'stat', href: '#media' }, h('strong', {}, String(s.uploads)), h('span', {}, 'Uploaded images'))),
+      h('section', { class: 'card' }, h('h2', {}, 'CCTV · Internet · Solar'),
+        h('p', { class: 'help' }, 'Manage the same three core offerings shown on the public website.'),
+        h('div', { class: 'dashboard-pillars' }, (draft.pillars || []).map((p) => h('a', { class: 'dashboard-pillar', href: '#offerings' },
+          ico(p.icon || 'package'), h('strong', {}, p.title),
+          h('span', {}, `${draft.products.filter((product) => product.category === p.category).length} catalogue products`),
+          h('small', {}, `${p.services.length} services · ${p.solutions.length} solutions`)))),
+        h('p', { class: 'help dashboard-note' }, 'Slideshow order: Logo → CCTV → Internet → Solar. Website search updates automatically when content is saved.')),
       h('section', { class: 'card' }, h('h2', {}, 'Common tasks'), h('p', { class: 'help' }, 'Jump straight to the things you change most.'),
         h('div', { class: 'quick' },
-          [['products', 'Add or edit a product', 'Names, photos, prices'], ['contact', 'Update phone numbers', 'Phone, WhatsApp, email, hours'], ['testimonials', 'Add a customer review', 'Shows a reviews section'], ['brand', 'Change logo or colours', 'Your brand across the site'], ['services', 'Edit services', 'Internet, CCTV, websites'], ['hero', 'Change the headline', 'Top of the homepage']]
+          [['products', 'Manage products', 'Photos, reference models, stock and prices'], ['offerings', 'Edit the three-column overview', 'Products, services and solutions'], ['hero', 'Edit the slideshow', 'Logo first, then CCTV, Internet and Solar'], ['services', 'Installation & support', 'Descriptions, steps and online marketing'], ['brand', 'Logo, tagline & green theme', 'Your public website identity'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
             .map(([id, t, d]) => h('button', { type: 'button', onclick: () => go(id) }, h('strong', {}, t), h('span', {}, d))))),
       s.storage === 'files' ? h('section', { class: 'card' }, h('h2', {}, 'Storage note'), h('p', { class: 'help' }, 'This copy is saving to local files. On Railway, add a PostgreSQL database so changes, messages and images survive redeploys (see README).')) : null);
+  }
+
+  function viewSearch(root) {
+    root.append(h('section', { class: 'card' },
+      h('h2', {}, 'Search products, services and solutions'),
+      h('p', {}, 'The public search bar automatically searches catalogue names and descriptions, service explanations and the three-column offering lists. There is no separate search index to rebuild.'),
+      h('p', { class: 'help' }, 'Save your content first, then test a search below. Results open on the public website in a new tab.'),
+      h('form', { action: '/search', method: 'get', target: '_blank', rel: 'noopener', class: 'admin-search-preview' },
+        h('label', { class: 'f' }, h('span', {}, 'Test a website search'), h('input', { type: 'search', name: 'q', placeholder: 'e.g. solar batteries or CCTV', maxlength: 120, required: true })),
+        h('button', { class: 'b b-primary', type: 'submit' }, 'Open search results'))));
   }
 
   async function viewMessages(root) {
@@ -369,7 +416,7 @@
     const reset = h('section', { class: 'card' }, h('h2', {}, 'Restore original content'), h('p', { class: 'help' }, 'Puts all website text, products and colours back to the original set-up. Messages, subscribers and uploaded images are kept.'),
       h('button', { type: 'button', class: 'b b-ghost b-danger', onclick: async () => {
         if (!confirm('Replace all website content with the original version? This cannot be undone.')) return;
-        saved = await api('/content/reset', { method: 'POST' }); draft = clone(saved); markClean(); toast('Original content restored.');
+        saved = await api('/content/reset', { method: 'POST' }); draft = clone(saved); syncBrand(); markClean(); toast('Original content restored.');
       } }, 'Restore original content'));
     root.append(form, reset);
   }
@@ -441,7 +488,7 @@
     btn.disabled = true; btn.textContent = 'Saving…';
     try {
       saved = await api('/content', { method: 'PUT', json: draft });
-      draft = clone(saved); markClean(); toast('Saved. Your website is updated.');
+      draft = clone(saved); syncBrand(); markClean(); toast('Saved. Your website is updated.');
       if (!SECTIONS.find((s) => s.id === current)?.view) render();
     } catch (err) { toast(err.message, true); }
     finally { btn.disabled = false; btn.textContent = 'Save changes'; }
@@ -457,7 +504,7 @@
   async function start() {
     $('#login').hidden = true; $('#app').hidden = false;
     buildMenu();
-    saved = await api('/content'); draft = clone(saved); markClean();
+    saved = await api('/content'); draft = clone(saved); syncBrand(); markClean();
     current = location.hash.slice(1) || 'dashboard';
     render(); refreshBadge();
   }
