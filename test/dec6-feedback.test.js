@@ -51,7 +51,7 @@ test('six supplied CCTV icons accompany the six requested services; Internet and
 
 test('solution guides replace the duplicate picture block and include CCTV viewing and four Internet choices', () => {
   const c = updatedContent(null), html = render.home(c);
-  const solutions = html.match(/<section class="solution-details"[\s\S]*?(?=<section class="about")/)[0];
+  const solutions = html.match(/<section class="solution-details"[\s\S]*?(?=<section class="testimonials"|<section class="contact")/)[0];
   assert.ok(!solutions.includes('<img'));
   assert.ok(!html.includes('class="solution-diagram"'));
   for (const title of ['Desktop &amp; remote access', 'Mobile viewing', 'Monitor or TV Display', 'Broadband internet', 'Microwave', 'Fiber internet', 'Starlink']) assert.ok(solutions.includes(title), title);

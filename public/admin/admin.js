@@ -253,7 +253,7 @@
       ] })),
     ] },
     { id: 'search', label: 'Website search', icon: 'search', view: viewSearch },
-    { id: 'about', label: 'About us', icon: 'info', intro: 'The client-supplied company description and countrywide coverage. The former laptop-table photo is no longer displayed.', cards: [
+    { id: 'about', label: 'Archived About copy', icon: 'info', intro: 'Retained for reference only. The duplicate About section was removed at the client’s request. Edit the visible company introduction under the slideshow instead.', cards: [
       { fields: [
         { key: 'about.heading', label: 'Heading' },
         { key: 'about.intro', label: 'About text', type: 'textarea', rows: 5, help: 'Leave a blank line between paragraphs.' },

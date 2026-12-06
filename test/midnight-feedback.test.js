@@ -46,13 +46,16 @@ test('online marketing uses the supplied graphic without inventing social accoun
   assert.deepEqual(c.social, { facebook: '', instagram: '', x: '', tiktok: '', linkedin: '', youtube: '' });
 });
 
-test('About us renders the client-supplied description, specialisms, motto and countrywide coverage', () => {
+test('company introduction remains in the hero without a duplicate About section', () => {
   const html = render.home(updatedContent(null));
-  const about = html.match(/<section class="about"[\s\S]*?<\/section>/)[0];
+  const about = html.slice(html.indexOf('data-slide="logo"'), html.indexOf('data-slide="cctv"'));
   for (const text of ['trusted supply and installation company', 'Rukiidi III Street, Fort Portal, Uganda', 'Commercial and domestic solar systems', 'CCTV cameras and security systems', 'Internet solutions', 'Solving Problems, Satisfying Needs', 'countrywide']) {
     assert.ok(about.includes(text), text);
   }
-  assert.ok(!about.includes('<img'));
+  assert.ok(!html.includes('<section class="about"'));
+  assert.ok(!html.includes('href="#about"'));
+  assert.ok(!html.includes('href="/#about"'));
+  assert.equal((html.match(/trusted supply and installation company/g) || []).length, 1);
 });
 
 test('saved copy and old marketing images receive this update once; later edits and other data survive', () => {

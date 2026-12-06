@@ -38,3 +38,10 @@ The one-time `_dec6ServicesSolutionsUpdate` migrates the requested copy, cards,
 solutions and two product benefit lists while retaining prices, product photos,
 availability, contact details and playback settings. Later admin edits remain
 editable. The admin has separate service-card and solution-guide editors.
+
+## 2:57–2:58 PM follow-up
+
+The new screenshot identifies the duplicate “About Andnet Solutions” section.
+Removed that section and its now-invalid menu link; the company introduction
+remains in the first hero slide. Saved About/vision/values copy is retained in
+the backoffice as archived reference, not deleted.
