@@ -1,0 +1,50 @@
+/* December 6: separate service cards from practical solution guides. */
+.services-section-heading { padding-block: 3rem 1rem; }
+.services-section-heading > h2 { text-align: center; margin: 0 0 1rem; }
+.detail-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+.detail-nav a { display: inline-flex; align-items: center; justify-content: center; padding: .65rem 1.5rem; min-height: 44px; border: 1px solid #a9cfb5; border-radius: 999px; color: #075134; background: #fff; font-weight: 700; text-decoration: none; }
+.detail-nav a:hover, .detail-nav a:focus-visible { background: #075134; color: #fff; }
+.service-with-items .service-head { position: static; max-width: 900px; }
+.service-item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.service-item-card { min-width: 0; padding: 1.5rem; border: 1px solid #bfdcc7; border-radius: 20px; background: #fff; }
+.supplied-service-icon { display: block; width: 90px; height: 90px; object-fit: contain; margin-bottom: 1rem; }
+.service-item-card h3, .solution-detail-card h4 { color: #075134; font: 700 1.25rem/1.2 var(--sans); margin: 0 0 .8rem; }
+.service-item-card p, .solution-detail-card p { color: #365b44; line-height: 1.65; margin: 0; }
+.service-item-card p + p, .solution-detail-card p + p { margin-top: .7rem; }
+.detail-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #ddf0e2; color: #075134; margin-bottom: 1rem; }
+.detail-icon .icon { width: 28px; height: 28px; }
+.solution-details { padding-block: 3rem; background: #e3f2e5; }
+.solution-group { padding-block: 1.5rem 2.5rem; }
+.detail-group-heading h3 { font: 700 2rem/1.1 var(--sans); color: #075134; margin: 0 0 .4rem; }
+.detail-group-heading > p { margin: 0 0 1.3rem; color: #365b44; font-weight: 600; }
+.solution-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+#pillar-internet .solution-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.solution-detail-card { min-width: 0; padding: 1.5rem; border-radius: 20px; background: #fff; border: 1px solid #bfdcc7; }
+.detail-note { color: #365b44; font-size: .9rem; line-height: 1.6; margin-block: 1.2rem; }
+.product-offer .product-features { color: #fff; padding-left: 1.1rem; margin: .2rem 0 .6rem; font-size: .9rem; line-height: 1.5; }
+.product-offer .product-feature-note { color: #e2f0c6; font-size: .75rem; line-height: 1.5; margin: .7rem 0 0; }
+.product-offer:has(.product-features) .product-offer-details { background: #052f26f5; }
+.hero .hero-intro > p { color: inherit; font: inherit; margin: 0 0 .6rem; }
+.hero .hero-intro > p:last-child { margin-bottom: 0; }
+.hero [data-slide="logo"] .slide-content { grid-template-columns: 1.7fr .7fr; padding-block: 1.5rem 1rem; }
+.hero [data-slide="logo"] .slide-copy h1 { font-size: clamp(2rem, 3vw, 3rem); max-width: none; margin: 0 0 1rem; }
+.hero [data-slide="logo"] .slide-copy .lede { max-width: none; font-size: 1rem; line-height: 1.5; }
+@media (max-width: 1000px) {
+  .service-item-grid, .solution-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .hero .slider-stage { height: 840px; }
+  .hero [data-slide="logo"] .slide-content { grid-template-columns: 1fr; padding-block: 1.5rem 1rem; gap: .6rem; }
+  .hero [data-slide="logo"] .slide-copy h1 { font-size: 2rem; }
+  .hero [data-slide="logo"] .slide-copy .lede { font-size: .94rem; line-height: 1.45; }
+  .hero [data-slide="logo"] .slide-image { max-width: 170px; max-height: 150px; padding: .5rem; }
+}
+@media (max-width: 600px) {
+  .service-item-grid, .solution-detail-grid, #pillar-internet .solution-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-item-card, .solution-detail-card { padding: 1.25rem; }
+}
+@media (max-width: 360px) {
+  .hero .slider-stage { height: 960px; }
+  .hero [data-slide="logo"] .slide-copy h1 { font-size: 1.7rem; }
+  .hero [data-slide="logo"] .slide-image { max-height: 125px; max-width: 145px; }
+}

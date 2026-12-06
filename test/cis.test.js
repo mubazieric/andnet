@@ -16,7 +16,7 @@ test('visible horizontal navigation keeps CCTV, Internet and Solar first, with s
   assert.ok(html.includes('brand-lockup'));
   assert.ok(html.includes('id="services"'));
   assert.ok(html.includes('id="solutions"'));
-  assert.equal((html.match(/class="solution-picture"/g) || []).length, 3);
+  assert.equal((html.match(/class="solution-group"/g) || []).length, 3);
   assert.ok(!html.includes('class="pillar-list"'));
 });
 

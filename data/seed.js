@@ -1,5 +1,6 @@
 // Default site content, taken from the original Andnet Solutions website.
 const { pillars, models } = require('./offerings');
+const dec6 = require('./dec6-content');
 // Everything here can be edited from the admin portal at /admin.
 
 const p = (id, name, category, description, icon, featured = false, image = '') => ({
@@ -60,9 +61,9 @@ module.exports = {
   },
 
   hero: {
-    heading: 'Solving problems. Satisfying needs.',
+    heading: 'ANDNET SOLUTIONS',
     subheading:
-      'Internet that connects. CCTV that protects. Solar that powers your day. Practical installations and support for homes and businesses, starting with a free site survey.',
+      dec6.companyIntro,
     primaryCta: 'Book a free site survey',
     secondaryCta: 'Browse products',
     nodes: ['Home', 'Office', 'School', 'Shop', 'Camera', 'Gate'],
@@ -74,9 +75,9 @@ module.exports = {
     cctvImage: '/images/cctv-remote-access-diagram.webp',
     internetImage: '/images/internet-connections-diagram.webp',
     solarImage: '/images/solar-system-diagram.webp',
-    cctvCaption: 'CCTV installation & remote access',
-    internetCaption: 'Internet connections',
-    solarCaption: 'Solar power & battery backup',
+    cctvCaption: 'CCTV',
+    internetCaption: 'Internet',
+    solarCaption: 'Solar',
   },
 
   promises: [
@@ -103,6 +104,7 @@ module.exports = {
         'Free after-installation services',
       ],
       image: '',
+      ...dec6.services.internet,
     },
     {
       id: 'cctv',
@@ -123,6 +125,7 @@ module.exports = {
         'Free maintenance and support',
       ],
       image: '/images/products/client-hd-cameras.webp',
+      ...dec6.services.cctv,
     },
     {
       id: 'solar',
@@ -139,6 +142,7 @@ module.exports = {
         'Maintenance and support',
       ],
       image: '/images/solar.webp',
+      ...dec6.services.solar,
     },
     {
       id: 'marketing',
@@ -153,7 +157,7 @@ module.exports = {
 
   productCategories: [
     { id: 'solar', name: 'Solar power', icon: 'sun', intro: 'Panels, batteries, inverters, charge controllers, lighting and power accessories.' },
-    { id: 'wireless', name: 'Wireless networking', icon: 'wifi', intro: 'Equipment to bring strong Wi‑Fi to every room, building and compound.' },
+    { id: 'wireless', name: 'Internet', icon: 'wifi', intro: dec6.services.internet.summary.replace(/\n+/g, ' ') },
     { id: 'cctv', name: 'CCTV cameras', icon: 'cctv', intro: 'Cameras for every corner, light condition and distance.' },
     { id: 'security', name: 'Security systems', icon: 'shield-check', intro: 'Control who comes in and know the moment something goes wrong.' },
   ],
@@ -192,11 +196,12 @@ module.exports = {
   ],
 
   pillars,
+  solutions: dec6.solutions,
 
   about: {
     heading: 'About Andnet Solutions',
     intro:
-      'ANDNET SOLUTIONS is a trusted supply and installation company based on Rukiidi III Street, Fort Portal, Uganda.\n\nWe are experts in the supply, installation, and maintenance of:\n• Commercial and domestic solar systems\n• CCTV cameras and security systems\n• Internet solutions\n\nOur motto is simple: Solving Problems, Satisfying Needs - we deliver reliable, affordable, and professional services to homes, businesses, lodges, and institutions; countrywide.',
+      dec6.companyIntro,
     vision:
       'To be the leading internet service provider in the industry, through innovative and reliable internet services, exceptional customer support and a strong commitment to our customers.',
     values: ['Integrity', 'Respect', 'Teamwork', 'Innovation', 'Customer focus'],

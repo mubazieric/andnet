@@ -24,9 +24,10 @@ test('old CCTV wall and category images are gone from all homepage placements', 
   assert.ok(!html.includes('/images/security.webp'));
   assert.ok(!html.includes('/images/camera.webp'));
   const service = html.match(/<section class="service[^>]* id="cctv"[^>]*>[\s\S]*?<\/section>/)[0];
-  assert.ok(service.includes('class="service-photo service-photo-client"'));
-  assert.ok(service.includes('/images/products/client-hd-cameras.webp'));
-  const slide = html.match(/data-slide="cctv"[\s\S]*?<\/div>\s*<\/div>/)[0];
+  assert.ok(service.includes('class="supplied-service-icon"'));
+  assert.equal((service.match(/class="supplied-service-icon"/g) || []).length, 6);
+  assert.ok(html.includes('/images/products/client-hd-cameras.webp'));
+  const slide = html.slice(html.indexOf('data-slide="cctv"'), html.indexOf('data-slide="internet"'));
   assert.ok(slide.includes('class="slide-backdrop" src="/images/products/client-hd-cameras.webp"'));
   assert.ok(slide.includes('/images/cctv-remote-access-diagram.webp'));
   assert.ok(html.includes('data-slider-interval="6"'));

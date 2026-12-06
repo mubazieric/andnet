@@ -179,7 +179,7 @@
     { id: 'dashboard', label: 'Overview', icon: 'layout-dashboard', view: viewDashboard },
     { id: 'messages', label: 'Messages', icon: 'inbox', view: viewMessages },
     { group: 'CCTV · Internet · Solar' },
-    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar product ranges and supplied photos. Featured products appear on the homepage. Confirm exact models, prices and stock before marking availability confirmed.', cards: [
+    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar product ranges, supplied photos and benefit lists. The homepage leads with category cards, not individual products. Confirm exact models, features, prices and stock before making availability claims.', cards: [
       { fields: [{ key: 'products', type: 'list', label: 'Products', searchable: true, categoryFilter: true, addLabel: 'Add product',
         title: (p) => p.name, meta: (p) => (draft.productCategories.find((c) => c.id === p.category) || {}).name || 'No category',
         badge: (p) => [p.featured ? 'Featured' : '', p.reference ? 'Reference model' : ''].filter(Boolean).join(' · '),
@@ -188,14 +188,16 @@
         fields: [
           { key: 'name', label: 'Product name' },
           { key: 'category', label: 'Category', type: 'select', options: catOptions },
-          { key: 'description', label: 'Short description', type: 'textarea', rows: 3 },
+           { key: 'description', label: 'Short description', type: 'textarea', rows: 3 },
+           { key: 'features', label: 'Product benefits', type: 'strings', addLabel: 'Add benefit' },
+           { key: 'featureNote', label: 'Feature conditions / compatibility', type: 'textarea', rows: 3, help: 'State model, power, network and recording requirements. Do not guarantee uninterrupted wireless recording.' },
           { key: 'price', label: 'Price', placeholder: 'e.g. UGX 250,000', help: 'Leave empty to show "Price on request".' },
           { key: 'image', label: 'Photo', type: 'image', help: 'Use the correct product photo. Manufacturer reference images are displayed uncropped. Without a custom image, a relevant fallback illustration is used.' },
           { key: 'reference', label: 'Manufacturer reference model (not a stock guarantee)', type: 'bool' },
           { key: 'source', label: 'Manufacturer product page', placeholder: 'https://…', help: 'Shown as Manufacturer details for reference models.' },
           { key: 'availability', label: 'Availability', type: 'select', options: [{ value: 'on-request', label: 'Confirm stock and pricing on request' }, { value: 'in-stock', label: 'Availability confirmed by Andnet' }, { value: 'out-of-stock', label: 'Currently unavailable' }] },
           { key: 'icon', label: 'Icon', type: 'icon' },
-          { key: 'featured', label: 'Show on homepage', type: 'bool' },
+           { key: 'featured', label: 'Featured product flag', type: 'bool', help: 'Retained for catalogue management; the homepage now shows the three categories.' },
         ] }] },
     ] },
     { id: 'categories', label: 'Product categories', icon: 'tags', intro: 'Groups that organise the products page. Deleting a category doesn\u2019t delete its products; they move to "Other products".', cards: [
@@ -204,15 +206,35 @@
         newItem: () => ({ id: 'category-' + Date.now().toString(36), name: 'New category', icon: 'package', intro: '' }),
         fields: [{ key: 'name', label: 'Category name' }, { key: 'intro', label: 'One-line description', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'id', label: 'Link name', help: 'Used in the web address, e.g. /products#cctv. Lowercase letters and dashes only. Changing it unlinks products in this category.' }] }] },
     ] },
-    { id: 'offerings', label: 'Products / Services / Solutions', icon: 'columns-3', intro: 'Titles and short labels appear above the picture-first products and solution diagrams. Keep CCTV / Security, Internet / Connectivity and Solar / Reliable power. Lists are retained for site search, not displayed as duplicate homepage text cards.', cards: [
+    { id: 'offerings', label: 'Products / Services / Solutions', icon: 'columns-3', intro: 'Titles and short labels appear above the category pictures. Keep CCTV / Security, Internet / Connectivity and Solar / Reliable power. Legacy lists remain searchable. Edit detailed service cards and solution guides in their separate sections.', cards: [
       { fields: [{ key: 'pillars', type: 'list', label: 'CCTV / Internet / Solar overview', addLabel: 'Add offering', title: (p) => p.title,
         newItem: () => ({ id: 'offering', title: 'New offering', promise: '', icon: 'package', category: '', products: [], services: [], solutions: [] }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID', help: 'Keep cctv, internet or solar to match the primary menu.' }, { key: 'category', label: 'Product category ID', help: 'Use cctv, wireless or solar to open the matching catalogue group.' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
     ] },
-    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Detailed service descriptions, also used in the hero. Standalone Internet and Solar photos are intentionally not displayed. Online marketing uses the supplied social-platform graphic. Duplicate checklists and offering text-list cards are no longer shown.', cards: [
+    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Titles and summaries also appear in the hero. The three core headings are CCTV, Internet and Solar. Edit the service cards and supplied CCTV icons below. Only online marketing has a standalone service image.', cards: [
       { fields: [{ key: 'services', type: 'list', label: 'Services', addLabel: 'Add service', title: (s) => s.title, thumb: (s) => h('span', { class: 'thumb' }, ico(s.icon || 'check')),
         newItem: () => ({ id: 'service-' + Date.now().toString(36), icon: 'check', title: 'New service', summary: '', steps: [], image: '' }),
-        fields: [{ key: 'title', label: 'Title' }, { key: 'summary', label: 'Description', type: 'textarea', rows: 4 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'image', label: 'Photo (optional)', type: 'image', help: 'Displayed for CCTV and online marketing. Standalone Internet and Solar photos were removed at the client’s request.' }, { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' }] }] },
+        fields: [
+          { key: 'title', label: 'Title' }, { key: 'summary', label: 'Introduction / hero copy', type: 'textarea', rows: 5 },
+          { key: 'items', label: 'Service cards', type: 'list', addLabel: 'Add service card', title: (item) => item.title,
+            newItem: () => ({ title: 'New service card', description: '', icon: 'check', image: '' }),
+            fields: [{ key: 'title', label: 'Title' }, { key: 'description', label: 'Description', type: 'textarea', rows: 5 }, { key: 'image', label: 'Supplied icon (optional)', type: 'image' }, { key: 'icon', label: 'Fallback icon', type: 'icon' }] },
+          { key: 'icon', label: 'Icon', type: 'icon' },
+          { key: 'image', label: 'Standalone photo', type: 'image', help: 'Displayed for online marketing. The core offerings use the service-card icons above.' },
+          { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' },
+        ] }] },
+      ] },
+    { id: 'solutions', label: 'Solution guides', icon: 'monitor', intro: 'Practical CCTV, Internet and Solar guides. The duplicate diagram cards were removed; diagrams remain in the hero. Keep coverage and compatibility notes accurate.', cards: [
+      { fields: [{ key: 'solutions', type: 'list', label: 'Solution categories', addLabel: 'Add category', title: (item) => item.title,
+        newItem: () => ({ id: 'solution-' + Date.now().toString(36), title: 'New solution category', promise: '', note: '', items: [] }),
+        fields: [
+          { key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' },
+          { key: 'note', label: 'Coverage / compatibility note', type: 'textarea', rows: 3 },
+          { key: 'items', type: 'list', label: 'Solution guides', addLabel: 'Add guide', title: (item) => item.title,
+            newItem: () => ({ title: 'New guide', description: '', icon: 'check' }),
+            fields: [{ key: 'title', label: 'Title' }, { key: 'description', label: 'Description', type: 'textarea', rows: 5 }, { key: 'icon', label: 'Icon', type: 'icon' }] },
+          { key: 'id', label: 'Link ID', help: 'Keep cctv, internet or solar for the three core categories.' },
+        ] }] },
     ] },
     { group: 'Website presentation' },
     { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Text and images move together: Logo → CCTV → Internet → Solar. The first slide uses the brand logo and introduction below. Other slide titles and descriptions come from Installation & support.', cards: [
@@ -314,11 +336,11 @@
         h('div', { class: 'dashboard-pillars' }, (draft.pillars || []).map((p) => h('a', { class: 'dashboard-pillar', href: '#offerings' },
           ico(p.icon || 'package'), h('strong', {}, p.title),
           h('span', {}, `${draft.products.filter((product) => product.category === p.category).length} catalogue products`),
-          h('small', {}, `${p.services.length} services · ${p.solutions.length} solutions`)))),
+          h('small', {}, `${(draft.services.find((s) => s.id === p.id)?.items || []).length} services · ${(draft.solutions?.find((s) => s.id === p.id)?.items || []).length} solutions`)))),
         h('p', { class: 'help dashboard-note' }, 'Slideshow order: Logo → CCTV → Internet → Solar. Website search updates automatically when content is saved.')),
       h('section', { class: 'card' }, h('h2', {}, 'Common tasks'), h('p', { class: 'help' }, 'Jump straight to the things you change most.'),
         h('div', { class: 'quick' },
-          [['products', 'Manage products', 'Supplied photos, product ranges, stock and prices'], ['offerings', 'Edit the three-column overview', 'Products, services and solutions'], ['hero', 'Edit the slideshow', 'Logo first, then CCTV, Internet and Solar'], ['services', 'Installation & support', 'Service descriptions, slide text and online marketing'], ['brand', 'Logo, tagline & green theme', 'Your public website identity'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
+          [['products', 'Manage products', 'Supplied photos, benefits, stock and prices'], ['offerings', 'Offering labels & search terms', 'CCTV, Internet and Solar'], ['hero', 'Edit the slideshow', 'Company introduction, then CCTV, Internet and Solar'], ['services', 'Installation & support', 'Service cards, supplied icons and hero copy'], ['solutions', 'Solution guides', 'CCTV viewing, Internet options and solar operation'], ['brand', 'Logo, tagline & green theme', 'Your public website identity'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
             .map(([id, t, d]) => h('button', { type: 'button', onclick: () => go(id) }, h('strong', {}, t), h('span', {}, d))))),
       s.storage === 'files' ? h('section', { class: 'card' }, h('h2', {}, 'Storage note'), h('p', { class: 'help' }, 'This copy is saving to local files. On Railway, add a PostgreSQL database so changes, messages and images survive redeploys (see README).')) : null);
   }
@@ -326,7 +348,7 @@
   function viewSearch(root) {
     root.append(h('section', { class: 'card' },
       h('h2', {}, 'Search products, services and solutions'),
-      h('p', {}, 'The public search bar automatically searches catalogue names and descriptions, service explanations and the three-column offering lists. There is no separate search index to rebuild.'),
+      h('p', {}, 'The public search bar automatically searches catalogue names and benefits, service cards, solution guides and retained offering terms. There is no separate search index to rebuild.'),
       h('p', { class: 'help' }, 'Save your content first, then test a search below. Results open on the public website in a new tab.'),
       h('form', { action: '/search', method: 'get', target: '_blank', rel: 'noopener', class: 'admin-search-preview' },
         h('label', { class: 'f' }, h('span', {}, 'Test a website search'), h('input', { type: 'search', name: 'q', placeholder: 'e.g. solar batteries or CCTV', maxlength: 120, required: true })),

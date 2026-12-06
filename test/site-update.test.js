@@ -35,16 +35,17 @@ test('client diagrams are uncropped and supported by accurate service explanatio
     assert.ok(home.includes(`/images/${name}-diagram.webp`));
   }
   assert.deepEqual([...home.matchAll(/data-slide="([^"]+)"/g)].map((m) => m[1]), ['logo', 'cctv', 'internet', 'solar']);
-  assert.ok(home.includes('Fibre, microwave &amp; broadband connections'));
+  assert.ok(home.includes('Fiber internet'));
   assert.ok(home.includes('without drawing on the batteries when solar output covers demand'));
   assert.ok(home.includes('At night or when sunlight is insufficient'));
-  assert.ok(home.includes('Diagram percentages and appliances are illustrative'));
-  assert.ok(home.includes('Remote viewing needs a working internet connection'));
+  assert.ok(home.includes('backup capacity is not unlimited'));
+  assert.ok(home.includes('Remote viewing and audio features depend on compatible equipment'));
   assert.ok(home.includes('data-slider'));
 });
 
 test('existing saved content receives the update without losing custom content', () => {
   const saved = JSON.parse(JSON.stringify(seed));
+  saved._dec6ServicesSolutionsUpdate = true; // Exercise the earlier brand migration separately.
   saved.brand.logo = '/media/oldlogo';
   saved.contact.whatsapp = '256777607141';
   saved.services = saved.services.filter((service) => service.id !== 'solar');

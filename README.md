@@ -1,5 +1,14 @@
 # Andnet Solutions website
 
+## December 6 content update
+
+See [the Services / Solutions request audit](docs/dec6-services-solutions.md).
+The first hero slide uses the supplied company introduction. The three offering
+headings are CCTV, Internet and Solar. Services have 6 CCTV cards with supplied
+icons, 3 Internet cards and 3 Solar cards. Practical viewing/connectivity guides
+replace the repeated Solutions diagrams, including the new Starlink option.
+Wi-Fi/IP benefits and compatibility notes remain editable in the backoffice.
+
 ## December 5 client revision
 
 Newest follow-up: [11:33–11:58 PM requests](docs/midnight-feedback-2026-12-05.md).

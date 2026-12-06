@@ -35,16 +35,17 @@ test('duplicate offering lists and the generic Internet cable picture are no lon
   }
   const internet = html.match(/<section class="service[^>]*id="internet"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.ok(!internet.includes('class="service-showcase"'));
-  assert.ok(internet.includes('Fibre, microwave &amp; broadband connections'));
+  assert.ok(internet.includes('Internet Site Assessment'));
   assert.ok(html.includes('src="/images/products/client-wifi-routers.webp"'));
 });
 
-test('offering labels stay below their titles and solution diagrams stay available', () => {
+test('offering labels stay below their titles and solution guides replace repeated diagrams', () => {
   const html = render.home(updatedContent(null));
   for (const [title, promise] of [['CCTV', 'Security'], ['Internet', 'Connectivity'], ['Solar', 'Reliable power']]) {
     assert.ok(html.includes(`<h2>${title}</h2><p>${promise}</p>`));
   }
-  assert.equal((html.match(/class="solution-picture"/g) || []).length, 3);
+  assert.equal((html.match(/class="solution-group"/g) || []).length, 3);
+  assert.ok(!html.includes('class="solution-diagram"'));
   for (const id of ['cctv', 'internet', 'solar']) assert.ok(html.includes(`id="pillar-${id}"`));
   assert.ok(html.includes('data-slider-interval="6"'));
 });

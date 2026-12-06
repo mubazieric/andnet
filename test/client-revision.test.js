@@ -44,7 +44,7 @@ test('hero moves copy with its image, duplicate checklists and marked sections a
   assert.ok(!html.includes('class="intro-strip"'));
   assert.ok(!html.includes('class="promises"'));
   assert.ok(!html.includes('secondary-bar'));
-  assert.ok(html.includes('Remote viewing needs a working internet connection'));
+  assert.ok(html.includes('Remote viewing and audio features depend on compatible equipment'));
   for (const q of ['HD CCTV', '4G', 'MiFi', 'portable power', 'solar accessories']) {
     assert.ok(!render.searchResults(c, q).includes('No matches.'), q);
   }
