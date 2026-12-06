@@ -43,6 +43,7 @@ test('six supplied CCTV icons accompany the six requested services; Internet and
     const bytes = fs.readFileSync(path.join(__dirname, '../public', item.image));
     hashes.add(require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
     assert.ok(html.includes(item.image));
+    assert.ok(html.includes(`${item.image}?v=2`), 'green icon revision bypasses cached red artwork');
   }
   assert.equal(hashes.size, 6);
   assert.equal((html.match(/class="service-item-card"/g) || []).length, 12);

@@ -45,3 +45,10 @@ The new screenshot identifies the duplicate “About Andnet Solutions” section
 Removed that section and its now-invalid menu link; the company introduction
 remains in the first hero slide. Saved About/vision/values copy is retained in
 the backoffice as archived reference, not deleted.
+
+## 4:30 PM follow-up
+
+“Make the icons green tech,” illustrated with the CCTV service-card screenshot:
+recoloured all six supplied red icon designs to brand green, retaining their
+white symbols and original shapes. Public icon URLs include a revision query
+so returning visitors receive the green artwork rather than cached red icons.
