@@ -237,12 +237,19 @@
         ] }] },
     ] },
     { group: 'Website presentation' },
-    { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Text and images move together: Logo → CCTV → Internet → Solar. The first slide uses the brand logo and introduction below. Other slide titles and descriptions come from Installation & support.', cards: [
+    { id: 'gallery', label: 'Gallery', icon: 'images', intro: 'Manage the public Gallery menu. Current images are supplied product examples. Add genuine project photos with accurate captions; do not label catalogue examples as completed installations.', cards: [
+      { fields: [{ key: 'gallery', label: 'Gallery pictures', type: 'list', addLabel: 'Add picture', title: (item) => item.title,
+        newItem: () => ({ title: 'New picture', category: 'cctv', image: '', caption: '' }),
+        fields: [{ key: 'title', label: 'Title / image description' }, { key: 'category', label: 'Category', type: 'select', options: catOptions }, { key: 'image', label: 'Picture', type: 'image' }, { key: 'caption', label: 'Caption', type: 'textarea', rows: 3 }] }] },
+    ] },
+    { id: 'hero', label: 'Homepage & slideshow', icon: 'panel-top', intro: 'Text and images move together: Logo → CCTV → Internet → Solar. The first slide uses its own circular logo and introduction below. Other slide titles and descriptions come from Installation & support.', cards: [
       { fields: [
         { key: 'hero.heading', label: 'Headline' },
-        { key: 'hero.subheading', label: 'Intro text', type: 'textarea' },
+         { key: 'hero.subheading', label: 'Intro text', type: 'textarea' },
+         { key: 'slideshow.logoImage', label: 'First-slide logo', type: 'image', help: 'Separate from the header logo. The supplied circular design is displayed without a square frame.' },
         { key: 'hero.primaryCta', label: 'Main button text', help: 'Scrolls to the contact form.' },
-      ] },
+       ] },
+       { title: 'Offering navigation icons', fields: ['cctv', 'internet', 'solar'].map((id) => ({ key: `navigationImages.${id}`, label: `${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)} navigation icon`, type: 'image' })) },
       { title: 'Slideshow playback', help: 'MTN Business-style full-width banners crossfade over 3 seconds. The requested default is 6 seconds between transitions. Dots, swipes and arrow keys change slides; hover and keyboard focus temporarily pause autoplay. Reduced-motion visitors start paused.', fields: [
         { key: 'slideshow.autoplay', label: 'Rotate slides automatically', type: 'bool' },
         { key: 'slideshow.interval', label: 'Time between transitions', type: 'select', options: ['3', '5', '6', '7', '10', '15'].map((n) => ({ value: n, label: `${n} seconds${n === '6' ? ' (default)' : ''}` })) },

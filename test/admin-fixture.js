@@ -27,6 +27,7 @@ function createFixture() {
   app.use('/js', express.static(path.join(pub, 'js')));
   app.get('/', (req, res) => res.send(render.home(content)));
   app.get('/products', (req, res) => res.send(render.products(content)));
+  app.get('/gallery', (req, res) => res.send(render.gallery(content)));
   app.get('/search', (req, res) => res.send(render.searchResults(content, req.query.q)));
   return app;
 }

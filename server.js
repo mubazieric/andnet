@@ -73,10 +73,11 @@ app.get('/media/:id', asyncH(async (req, res) => {
 // ---------- Public pages ----------
 app.get('/', asyncH(async (req, res) => res.send(render.home(await store.getContent()))));
 app.get('/products', asyncH(async (req, res) => res.send(render.products(await store.getContent()))));
+app.get('/gallery', asyncH(async (req, res) => res.send(render.gallery(await store.getContent()))));
 app.get('/search', asyncH(async (req, res) => res.send(render.searchResults(await store.getContent(), req.query.q))));
 app.get('/sitemap.xml', (req, res) => {
   const base = `${req.protocol}://${req.get('host')}`;
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${base}/</loc></url><url><loc>${base}/products</loc></url></urlset>`);
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${base}/</loc></url><url><loc>${base}/products</loc></url><url><loc>${base}/gallery</loc></url></urlset>`);
 });
 
 // ---------- Public API ----------

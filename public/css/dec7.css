@@ -1,0 +1,14 @@
+.offering-nav .offering-client-icon { width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
+.hero [data-slide="logo"] .slide-image { background: transparent; box-shadow: none; padding: 0; border-radius: 50%; }
+.hero .hero-circle-logo { border-radius: 50%; }
+.gallery-section { padding-block: 2rem 4rem; }
+.gallery-section section { padding-block: 1rem 2rem; scroll-margin-top: 200px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.gallery-card { margin: 0; overflow: hidden; border: 1px solid #bfdcc7; border-radius: 18px; background: #fff; }
+.gallery-card a { display: block; background: #fff; }
+.gallery-card img { width: 100%; height: 280px; object-fit: contain; }
+.gallery-card figcaption { padding: 1.2rem; }
+.gallery-card h3 { margin: 0 0 .6rem; font-size: 1.2rem; color: #075134; }
+.gallery-card p { font-size: .9rem; line-height: 1.5; color: #365b44; }
+@media(max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 600px) { .gallery-grid { grid-template-columns: minmax(0, 1fr); } }

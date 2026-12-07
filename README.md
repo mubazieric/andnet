@@ -1,5 +1,12 @@
 # Andnet Solutions website
 
+## December 7 additions
+
+The new `/gallery` menu has 22 unique supplied product photos and an admin editor.
+The introduction, offering navigation icons and circular first-slide logo follow
+the new client feedback. Bundled WebP images have JPEG fallbacks for older
+browsers; full-size links use JPEG. See [the request audit](docs/dec7-additions.md).
+
 ## December 6 content update
 
 See [the Services / Solutions request audit](docs/dec6-services-solutions.md).

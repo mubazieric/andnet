@@ -8,7 +8,7 @@ const update = require('../data/dec6-content');
 
 test('hero uses the supplied company introduction and short CCTV / Internet / Solar headings', () => {
   const c = updatedContent(null), html = render.home(c);
-  assert.equal(c.hero.subheading, update.companyIntro);
+  assert.equal(c.hero.subheading, require('../data/seed').hero.subheading);
   assert.equal(c.hero.heading, 'ANDNET SOLUTIONS');
   assert.equal((html.match(/class="lede hero-intro"/g) || []).length, 4);
   for (const [id, title] of [['cctv', 'CCTV'], ['internet', 'Internet'], ['solar', 'Solar']]) {
@@ -87,7 +87,7 @@ test('requested copy migrates once without resetting prices, photos, playback or
   old.products.find((p) => p.id === 'range-ip-cameras').image = '/media/approved';
   old.slideshow.autoplay = false;
   const c = updatedContent(old);
-  assert.equal(c.hero.subheading, update.companyIntro);
+  assert.equal(c.hero.subheading, require('../data/seed').hero.subheading);
   assert.equal(c.products.find((p) => p.id === 'range-wifi-cameras').price, 'UGX 320,000');
   assert.equal(c.products.find((p) => p.id === 'range-ip-cameras').image, '/media/approved');
   assert.equal(c.slideshow.autoplay, false);

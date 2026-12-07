@@ -1,6 +1,7 @@
 // Default site content, taken from the original Andnet Solutions website.
 const { pillars, models } = require('./offerings');
 const dec6 = require('./dec6-content');
+const dec7 = require('./dec7-content');
 // Everything here can be edited from the admin portal at /admin.
 
 const p = (id, name, category, description, icon, featured = false, image = '') => ({
@@ -63,7 +64,7 @@ module.exports = {
   hero: {
     heading: 'ANDNET SOLUTIONS',
     subheading:
-      dec6.companyIntro,
+      dec6.companyIntro.replace('Uganda.', `Uganda, ${dec7.introAddition}.`),
     primaryCta: 'Book a free site survey',
     secondaryCta: 'Browse products',
     nodes: ['Home', 'Office', 'School', 'Shop', 'Camera', 'Gate'],
@@ -197,6 +198,8 @@ module.exports = {
 
   pillars,
   solutions: dec6.solutions,
+  gallery: dec7.gallery,
+  navigationImages: dec7.navigationImages,
 
   about: {
     heading: 'About Andnet Solutions',
