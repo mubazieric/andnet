@@ -180,7 +180,7 @@
     { id: 'dashboard', label: 'Overview', icon: 'layout-dashboard', view: viewDashboard },
     { id: 'messages', label: 'Messages', icon: 'inbox', view: viewMessages },
     { group: 'CCTV · Internet · Solar' },
-    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar product ranges, supplied photos and benefit lists. The homepage leads with category cards, not individual products. Confirm exact models, features, prices and stock before making availability claims.', cards: [
+    { id: 'products', label: 'Products', icon: 'package', intro: 'Manage CCTV, Internet and Solar products, photos, features, prices and stock. The homepage displays the three product categories.', cards: [
       { fields: [{ key: 'products', type: 'list', label: 'Products', searchable: true, categoryFilter: true, addLabel: 'Add product',
         title: (p) => p.name, meta: (p) => (draft.productCategories.find((c) => c.id === p.category) || {}).name || 'No category',
         badge: (p) => [p.featured ? 'Featured' : '', p.reference ? 'Reference model' : ''].filter(Boolean).join(' · '),
@@ -193,7 +193,7 @@
            { key: 'features', label: 'Product benefits', type: 'strings', addLabel: 'Add benefit' },
            { key: 'featureNote', label: 'Feature conditions / compatibility', type: 'textarea', rows: 3, help: 'State model, power, network and recording requirements. Do not guarantee uninterrupted wireless recording.' },
           { key: 'price', label: 'Price', placeholder: 'e.g. UGX 250,000', help: 'Leave empty to show "Price on request".' },
-          { key: 'image', label: 'Photo', type: 'image', help: 'Use the correct product photo. Manufacturer reference images are displayed uncropped. Without a custom image, a relevant fallback illustration is used.' },
+           { key: 'image', label: 'Photo', type: 'image', help: 'Choose a product photo. Images are displayed without cropping.' },
           { key: 'reference', label: 'Manufacturer reference model (not a stock guarantee)', type: 'bool' },
           { key: 'source', label: 'Manufacturer product page', placeholder: 'https://…', help: 'Shown as Manufacturer details for reference models.' },
           { key: 'availability', label: 'Availability', type: 'select', options: [{ value: 'on-request', label: 'Confirm stock and pricing on request' }, { value: 'in-stock', label: 'Availability confirmed by Andnet' }, { value: 'out-of-stock', label: 'Currently unavailable' }] },
@@ -207,25 +207,25 @@
         newItem: () => ({ id: 'category-' + Date.now().toString(36), name: 'New category', icon: 'package', intro: '' }),
         fields: [{ key: 'name', label: 'Category name' }, { key: 'intro', label: 'One-line description', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'id', label: 'Link name', help: 'Used in the web address, e.g. /products#cctv. Lowercase letters and dashes only. Changing it unlinks products in this category.' }] }] },
     ] },
-    { id: 'offerings', label: 'Offering labels & search terms', icon: 'columns-3', intro: 'Titles and short labels appear above the category pictures. Keep CCTV / Security, Internet / Connectivity and Solar / Reliable power. Legacy lists remain searchable. Edit detailed service cards and solution guides in their separate sections.', cards: [
+    { id: 'offerings', label: 'Offering labels & search terms', icon: 'columns-3', intro: 'Manage category titles, short labels and website search terms. Service cards and solution guides have separate editors.', cards: [
       { fields: [{ key: 'pillars', type: 'list', label: 'CCTV / Internet / Solar overview', addLabel: 'Add offering', title: (p) => p.title,
         newItem: () => ({ id: 'offering', title: 'New offering', promise: '', icon: 'package', category: '', products: [], services: [], solutions: [] }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID', help: 'Keep cctv, internet or solar to match the primary menu.' }, { key: 'category', label: 'Product category ID', help: 'Use cctv, wireless or solar to open the matching catalogue group.' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
     ] },
-    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Titles and summaries also appear in the hero. The three core headings are CCTV, Internet and Solar. Edit the service cards and supplied CCTV icons below. Only online marketing has a standalone service image.', cards: [
+    { id: 'services', label: 'Installation & support', icon: 'briefcase', intro: 'Edit service descriptions and icons for CCTV, Internet and Solar. Titles and summaries also appear in the slideshow. Online marketing has a separate service image.', cards: [
       { fields: [{ key: 'services', type: 'list', label: 'Services', addLabel: 'Add service', title: (s) => s.title, thumb: (s) => h('span', { class: 'thumb' }, ico(s.icon || 'check')),
         newItem: () => ({ id: 'service-' + Date.now().toString(36), icon: 'check', title: 'New service', summary: '', steps: [], image: '' }),
         fields: [
           { key: 'title', label: 'Title' }, { key: 'summary', label: 'Introduction / hero copy', type: 'textarea', rows: 5 },
           { key: 'items', label: 'Service cards', type: 'list', addLabel: 'Add service card', title: (item) => item.title,
             newItem: () => ({ title: 'New service card', description: '', icon: 'check', image: '' }),
-            fields: [{ key: 'title', label: 'Title' }, { key: 'description', label: 'Description', type: 'textarea', rows: 5 }, { key: 'image', label: 'Supplied icon (optional)', type: 'image' }, { key: 'icon', label: 'Fallback icon', type: 'icon' }] },
+            fields: [{ key: 'title', label: 'Title' }, { key: 'description', label: 'Description', type: 'textarea', rows: 5 }, { key: 'image', label: 'Icon image (optional)', type: 'image' }, { key: 'icon', label: 'Fallback icon', type: 'icon' }] },
           { key: 'icon', label: 'Icon', type: 'icon' },
           { key: 'image', label: 'Standalone photo', type: 'image', help: 'Displayed for online marketing. The core offerings use the service-card icons above.' },
           { key: 'id', label: 'Link name', help: 'Used for menu links like /#internet. Lowercase letters and dashes only.' },
         ] }] },
       ] },
-    { id: 'solutions', label: 'Solution guides', icon: 'monitor', intro: 'Practical CCTV, Internet and Solar guides. The duplicate diagram cards were removed; diagrams remain in the hero. Keep coverage and compatibility notes accurate.', cards: [
+    { id: 'solutions', label: 'Solution guides', icon: 'monitor', intro: 'Manage CCTV, Internet and Solar guides, including descriptions, icons and compatibility notes.', cards: [
       { fields: [{ key: 'solutions', type: 'list', label: 'Solution categories', addLabel: 'Add category', title: (item) => item.title,
         newItem: () => ({ id: 'solution-' + Date.now().toString(36), title: 'New solution category', promise: '', note: '', items: [] }),
         fields: [
@@ -238,7 +238,7 @@
         ] }] },
     ] },
     { group: 'Website presentation' },
-    { id: 'gallery', label: 'Gallery', icon: 'images', intro: 'Manage the public Gallery menu. Current images are supplied product examples. Add genuine project photos with accurate captions; do not label catalogue examples as completed installations.', cards: [
+    { id: 'gallery', label: 'Gallery', icon: 'images', intro: 'Manage gallery pictures, categories, titles and captions. Use the move controls to change their display order.', cards: [
       { fields: [{ key: 'gallery', label: 'Gallery pictures', type: 'list', addLabel: 'Add picture', title: (item) => item.title,
         newItem: () => ({ title: 'New picture', category: 'cctv', image: '', caption: '' }),
         fields: [{ key: 'title', label: 'Title / image description' }, { key: 'category', label: 'Category', type: 'select', options: catOptions }, { key: 'image', label: 'Picture', type: 'image' }, { key: 'caption', label: 'Caption', type: 'textarea', rows: 3 }] }] },
@@ -247,21 +247,21 @@
       { fields: [
         { key: 'hero.heading', label: 'Headline' },
          { key: 'hero.subheading', label: 'Intro text', type: 'textarea' },
-         { key: 'slideshow.logoImage', label: 'First-slide logo', type: 'image', help: 'Separate from the header logo. The supplied circular design is displayed without a square frame.' },
+          { key: 'slideshow.logoImage', label: 'First-slide logo', type: 'image', help: 'Separate from the header logo. Displayed without a square frame.' },
         { key: 'hero.primaryCta', label: 'Main button text', help: 'Scrolls to the contact form.' },
        ] },
        { title: 'Offering navigation icons', fields: ['cctv', 'internet', 'solar'].map((id) => ({ key: `navigationImages.${id}`, label: `${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)} navigation icon`, type: 'image' })) },
-      { title: 'Slideshow playback', help: 'MTN Business-style full-width banners crossfade over 3 seconds. The requested default is 6 seconds between transitions. Dots, swipes and arrow keys change slides; hover and keyboard focus temporarily pause autoplay. Reduced-motion visitors start paused.', fields: [
+      { title: 'Slideshow playback', help: 'Slides crossfade over 3 seconds, with a default interval of 6 seconds. Visitors can use dots, swipes or arrow keys. Hover and keyboard focus pause autoplay; reduced-motion visitors start paused.', fields: [
         { key: 'slideshow.autoplay', label: 'Rotate slides automatically', type: 'bool' },
         { key: 'slideshow.interval', label: 'Time between transitions', type: 'select', options: ['3', '5', '6', '7', '10', '15'].map((n) => ({ value: n, label: `${n} seconds${n === '6' ? ' (default)' : ''}` })) },
       ] },
       ...['cctv', 'internet', 'solar'].map((id, i) => ({ title: `Slide ${i + 2}: ${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)}`, fields: [
-        { key: `slideshow.${id}Image`, label: 'Slide image', type: 'image', help: 'The full image is shown without cropping. Clear text is important for diagrams. Removing a custom image restores the original supplied diagram.' },
+        { key: `slideshow.${id}Image`, label: 'Slide image', type: 'image', help: 'The full image is shown without cropping. Removing a custom image restores the default diagram.' },
         { key: `slideshow.${id}Caption`, label: 'Slide caption / image description', help: 'Also used as the accessible image description.' },
       ] })),
     ] },
     { id: 'search', label: 'Website search', icon: 'search', view: viewSearch },
-    { id: 'about', label: 'Archived About copy', icon: 'info', intro: 'Retained for reference only. The duplicate About section was removed at the client’s request. Edit the visible company introduction under the slideshow instead.', cards: [
+    { id: 'about', label: 'Archived About copy', icon: 'info', intro: 'This archived copy is not displayed on the website. Edit the company introduction under Homepage & slideshow.', cards: [
       { fields: [
         { key: 'about.heading', label: 'Heading' },
         { key: 'about.intro', label: 'About text', type: 'textarea', rows: 5, help: 'Leave a blank line between paragraphs.' },
@@ -290,7 +290,7 @@
       { fields: [
         { key: 'brand.name', label: 'Business name' },
         { key: 'brand.tagline', label: 'Tagline', help: 'Shown immediately below the business name in the header, and in the footer.' },
-        { key: 'brand.logo', label: 'Logo', type: 'image', help: 'Upload a replacement logo for the public website. Without an upload, the supplied Andnet logo is shown.' },
+        { key: 'brand.logo', label: 'Logo', type: 'image', help: 'Upload a logo for the public website. Leave empty to use the default Andnet logo.' },
       ] },
       { title: 'Green website theme', help: 'Defaults match the CCTV / Internet / Solar design. Edit the public website colours here; the backoffice retains its consistent green interface.', colors: true, fields: [
         { key: 'brand.colors.navy', label: 'Forest green (headings and buttons)', type: 'color' },
@@ -366,14 +366,14 @@
           h('div', { class: 'dashboard-brand-preview' },
             imageUrl(draft.slideshow?.logoImage || draft.brand.logo) ? h('img', { class: 'dashboard-circle-logo', src: imageUrl(draft.slideshow?.logoImage || draft.brand.logo), alt: 'Current first-slide logo' }) : null,
             h('div', {}, h('h3', {}, 'First-slide logo & introduction'), h('p', { class: 'help' }, 'The circular slide logo is separate from the header logo. Edit the company introduction and offering navigation images here.'), h('a', { href: '#hero' }, 'Edit slideshow & navigation icons')))),
-        h('p', { class: 'help dashboard-note' }, 'The duplicate About section is no longer public. Its old copy is archived for reference only.')),
+        h('p', { class: 'help dashboard-note' }, 'About copy is archived for reference only. The company introduction is managed in the slideshow editor.')),
       h('section', { class: 'card' }, h('h2', {}, 'Gallery & live previews'),
-        h('p', { class: 'help' }, `${galleryCount} gallery pictures. Supplied product examples are not installation-project photographs; use accurate captions when adding new images.`),
+        h('p', { class: 'help' }, `${galleryCount} gallery pictures. Add photos, organise categories and update captions.`),
         h('div', { class: 'dashboard-edit-links' }, h('a', { href: '#gallery' }, 'Manage gallery pictures'), h('a', { href: '#media' }, 'Upload images')),
         h('div', { class: 'dashboard-previews' }, previewLink('/', 'Preview homepage'), previewLink('/gallery', 'Preview gallery'), previewLink('/products', 'Preview catalogue'))),
       h('section', { class: 'card' }, h('h2', {}, 'Common tasks'), h('p', { class: 'help' }, 'Jump straight to the things you change most.'),
         h('div', { class: 'quick' },
-          [['gallery', 'Manage gallery', 'Pictures, categories, captions and display order'], ['hero', 'Slideshow & navigation icons', 'Circular logo, introduction, supplied icons and playback'], ['products', 'Manage products', 'Supplied photos, benefits, stock and prices'], ['services', 'Installation & support', 'Service cards, supplied green CCTV icons and hero copy'], ['solutions', 'Solution guides', 'CCTV viewing, Internet options including Starlink, and solar operation'], ['offerings', 'Offering labels & search terms', 'Category labels and retained search terms, not duplicate public lists'], ['brand', 'Header logo, tagline & green theme', 'Header branding is separate from the first-slide logo'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
+          [['gallery', 'Manage gallery', 'Pictures, categories, captions and display order'], ['hero', 'Slideshow & navigation icons', 'Circular logo, introduction, icons and playback'], ['products', 'Manage products', 'Photos, features, stock and prices'], ['services', 'Installation & support', 'Service cards, green CCTV icons and slideshow text'], ['solutions', 'Solution guides', 'CCTV viewing, Internet options including Starlink, and solar operation'], ['offerings', 'Offering labels & search terms', 'Category labels and website search terms'], ['brand', 'Header logo, tagline & green theme', 'Header branding is separate from the first-slide logo'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
             .map(([id, t, d]) => h('button', { type: 'button', onclick: () => go(id) }, h('strong', {}, t), h('span', {}, d))))),
       s.storage === 'files' ? h('section', { class: 'card' }, h('h2', {}, 'Storage note'), h('p', { class: 'help' }, 'This copy is saving to local files. On Railway, add a PostgreSQL database so changes, messages and images survive redeploys (see README).')) : null);
   }

@@ -39,7 +39,8 @@ test('Gallery is linked, grouped and honest about its supplied product pictures'
   assert.equal(c.gallery.length, 22);
   assert.equal((html.match(/class="gallery-card"/g) || []).length, 22);
   for (const id of ['cctv', 'wireless', 'solar']) assert.ok(html.includes(`id="gallery-${id}"`));
-  assert.ok(html.includes('not completed installation projects'));
+  assert.ok(!html.includes('not completed installation projects'));
+  assert.ok(c.gallery.every((item) => item.caption === ''));
   assert.ok(html.includes('href="/images/products/client-hd-cameras.jpg"'));
   assert.ok(render.home(c).includes('href="/images/cctv-remote-access-diagram.jpg"'));
   assert.ok(render.home(c).includes('href="/gallery"'));

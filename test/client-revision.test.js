@@ -32,7 +32,7 @@ test('all 22 supplied photos exist across the 25 explicitly assigned product ran
   const html = render.products(c);
   for (const p of ranges) assert.ok(html.includes(p.image));
   assert.ok(!html.includes('Emergency communication systems'));
-  assert.ok(html.includes('confirm the exact model'));
+  assert.ok(html.includes('Explore CCTV, Internet and Solar products'));
 });
 
 test('hero moves copy with its image, duplicate checklists and marked sections are absent', () => {

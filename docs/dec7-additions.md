@@ -35,3 +35,11 @@ direct editor links; and homepage, gallery and catalogue preview links. Gallery
 and slideshow/navigation editing are prominent common tasks. Archived About
 copy is explicitly described as non-public. The image fallback is also loaded
 by the admin so its bundled image previews can retry as JPEG on older browsers.
+
+## Editorial wording cleanup
+
+Removed photo-provenance labels, generic gallery captions and editorial
+disclaimers from the public gallery, catalogue, image descriptions and metadata.
+Admin help now uses direct business language without image-provenance labels or
+implementation history. A one-time caption cleanup removes only the original
+boilerplate, preserving custom captions, product data and compatibility details.
