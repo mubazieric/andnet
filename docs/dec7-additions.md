@@ -26,3 +26,12 @@ Reviewed new Andie EU Client messages and marked images:
 The one-time `_dec7AdditionsUpdate` preserves later admin changes. Existing
 catalogue IDs, prices, image selections, contact data and slideshow timing stay
 unchanged. The first-slide logo and navigation icons have backoffice controls.
+
+## Dashboard alignment
+
+The overview now shows draft-aware gallery, service-card and solution-guide
+counts; supplied navigation artwork; separate header/first-slide logo previews;
+direct editor links; and homepage, gallery and catalogue preview links. Gallery
+and slideshow/navigation editing are prominent common tasks. Archived About
+copy is explicitly described as non-public. The image fallback is also loaded
+by the admin so its bundled image previews can retry as JPEG on older browsers.

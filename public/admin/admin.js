@@ -19,6 +19,7 @@
     return el;
   }
   const ico = (name) => h('img', { src: `/icons/${name}.svg`, alt: '' });
+  const imageUrl = (value) => /^(\/media\/[a-z0-9]+|\/images\/[a-z0-9/_-]+\.(?:webp|png|jpg|jpeg|svg)|https?:\/\/[^\s"'<>]+)$/i.test(String(value || '')) ? value : '';
   const slug = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item-' + Date.now().toString(36);
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
@@ -206,7 +207,7 @@
         newItem: () => ({ id: 'category-' + Date.now().toString(36), name: 'New category', icon: 'package', intro: '' }),
         fields: [{ key: 'name', label: 'Category name' }, { key: 'intro', label: 'One-line description', type: 'textarea', rows: 2 }, { key: 'icon', label: 'Icon', type: 'icon' }, { key: 'id', label: 'Link name', help: 'Used in the web address, e.g. /products#cctv. Lowercase letters and dashes only. Changing it unlinks products in this category.' }] }] },
     ] },
-    { id: 'offerings', label: 'Products / Services / Solutions', icon: 'columns-3', intro: 'Titles and short labels appear above the category pictures. Keep CCTV / Security, Internet / Connectivity and Solar / Reliable power. Legacy lists remain searchable. Edit detailed service cards and solution guides in their separate sections.', cards: [
+    { id: 'offerings', label: 'Offering labels & search terms', icon: 'columns-3', intro: 'Titles and short labels appear above the category pictures. Keep CCTV / Security, Internet / Connectivity and Solar / Reliable power. Legacy lists remain searchable. Edit detailed service cards and solution guides in their separate sections.', cards: [
       { fields: [{ key: 'pillars', type: 'list', label: 'CCTV / Internet / Solar overview', addLabel: 'Add offering', title: (p) => p.title,
         newItem: () => ({ id: 'offering', title: 'New offering', promise: '', icon: 'package', category: '', products: [], services: [], solutions: [] }),
         fields: [{ key: 'title', label: 'Title' }, { key: 'promise', label: 'Short label' }, { key: 'products', label: 'Product ranges', type: 'strings', addLabel: 'Add product range' }, { key: 'services', label: 'Services', type: 'strings', addLabel: 'Add service' }, { key: 'solutions', label: 'Solutions', type: 'strings', addLabel: 'Add solution' }, { key: 'id', label: 'Service link ID', help: 'Keep cctv, internet or solar to match the primary menu.' }, { key: 'category', label: 'Product category ID', help: 'Use cctv, wireless or solar to open the matching catalogue group.' }, { key: 'icon', label: 'Icon', type: 'icon' }] }] },
@@ -331,23 +332,48 @@
 
   async function viewDashboard(root) {
     const s = await api('/stats');
+    const galleryCount = (draft.gallery || []).filter((item) => imageUrl(item.image)).length;
+    const serviceCount = (draft.services || []).reduce((total, service) => total + (service.items || []).length, 0);
+    const solutionCount = (draft.solutions || []).reduce((total, group) => total + (group.items || []).length, 0);
+    const previewLink = (href, label) => h('a', { class: 'b b-ghost b-sm', href, target: '_blank', rel: 'noopener' }, label);
     root.append(
-      h('p', { class: 'intro' }, 'Edit your website from the menu. Changes go live as soon as you press Save changes.'),
+      h('p', { class: 'intro' }, 'Manage the gallery, slideshow, products, services and solution guides. Counts reflect your current draft; save changes before checking the live previews.'),
       h('div', { class: 'stats' },
         h('a', { class: 'stat', href: '#messages' }, h('strong', {}, String(s.unread)), h('span', {}, `New message${s.unread === 1 ? '' : 's'}`)),
-        h('a', { class: 'stat', href: '#products' }, h('strong', {}, String(s.products)), h('span', {}, 'Products')),
+        h('a', { class: 'stat', href: '#products' }, h('strong', {}, String(draft.products.length)), h('span', {}, 'Products')),
+        h('a', { class: 'stat', href: '#gallery' }, h('strong', {}, String(galleryCount)), h('span', {}, 'Gallery pictures')),
+        h('a', { class: 'stat', href: '#services' }, h('strong', {}, String(serviceCount)), h('span', {}, 'Service cards')),
+        h('a', { class: 'stat', href: '#solutions' }, h('strong', {}, String(solutionCount)), h('span', {}, 'Solution guides')),
         h('a', { class: 'stat', href: '#subscribers' }, h('strong', {}, String(s.subscribers)), h('span', {}, 'Newsletter subscribers')),
         h('a', { class: 'stat', href: '#media' }, h('strong', {}, String(s.uploads)), h('span', {}, 'Uploaded images'))),
       h('section', { class: 'card' }, h('h2', {}, 'CCTV · Internet · Solar'),
         h('p', { class: 'help' }, 'Manage the same three core offerings shown on the public website.'),
-        h('div', { class: 'dashboard-pillars' }, (draft.pillars || []).map((p) => h('a', { class: 'dashboard-pillar', href: '#offerings' },
-          ico(p.icon || 'package'), h('strong', {}, p.title),
+        h('div', { class: 'dashboard-pillars' }, (draft.pillars || []).map((p) => h('article', { class: 'dashboard-pillar' },
+          imageUrl(draft.navigationImages?.[p.id]) ? h('img', { class: 'dashboard-offering-icon', src: imageUrl(draft.navigationImages[p.id]), alt: '' }) : ico(p.icon || 'package'), h('strong', {}, p.title),
           h('span', {}, `${draft.products.filter((product) => product.category === p.category).length} catalogue products`),
-          h('small', {}, `${(draft.services.find((s) => s.id === p.id)?.items || []).length} services · ${(draft.solutions?.find((s) => s.id === p.id)?.items || []).length} solutions`)))),
+          h('small', {}, `${(draft.services.find((s) => s.id === p.id)?.items || []).length} services · ${(draft.solutions?.find((s) => s.id === p.id)?.items || []).length} solutions`),
+          h('small', {}, `${(draft.gallery || []).filter((item) => item.category === p.category && imageUrl(item.image)).length} gallery pictures`),
+          h('div', { class: 'dashboard-edit-links', 'aria-label': `${p.title} editors` },
+            h('a', { href: '#products' }, 'Products'), h('a', { href: '#services' }, 'Services'),
+            h('a', { href: '#solutions' }, 'Solutions'), h('a', { href: '#gallery' }, 'Gallery')),
+          previewLink(`/products#${encodeURIComponent(p.category)}`, `Preview ${p.title}`)))),
         h('p', { class: 'help dashboard-note' }, 'Slideshow order: Logo → CCTV → Internet → Solar. Website search updates automatically when content is saved.')),
+      h('section', { class: 'card' }, h('h2', {}, 'Branding & slideshow'),
+        h('div', { class: 'dashboard-branding' },
+          h('div', { class: 'dashboard-brand-preview' },
+            imageUrl(draft.brand.logo) ? h('img', { src: imageUrl(draft.brand.logo), alt: 'Current header logo' }) : null,
+            h('div', {}, h('h3', {}, 'Header logo & tagline'), h('p', { class: 'help' }, draft.brand.tagline), h('a', { href: '#brand' }, 'Edit header branding'))),
+          h('div', { class: 'dashboard-brand-preview' },
+            imageUrl(draft.slideshow?.logoImage || draft.brand.logo) ? h('img', { class: 'dashboard-circle-logo', src: imageUrl(draft.slideshow?.logoImage || draft.brand.logo), alt: 'Current first-slide logo' }) : null,
+            h('div', {}, h('h3', {}, 'First-slide logo & introduction'), h('p', { class: 'help' }, 'The circular slide logo is separate from the header logo. Edit the company introduction and offering navigation images here.'), h('a', { href: '#hero' }, 'Edit slideshow & navigation icons')))),
+        h('p', { class: 'help dashboard-note' }, 'The duplicate About section is no longer public. Its old copy is archived for reference only.')),
+      h('section', { class: 'card' }, h('h2', {}, 'Gallery & live previews'),
+        h('p', { class: 'help' }, `${galleryCount} gallery pictures. Supplied product examples are not installation-project photographs; use accurate captions when adding new images.`),
+        h('div', { class: 'dashboard-edit-links' }, h('a', { href: '#gallery' }, 'Manage gallery pictures'), h('a', { href: '#media' }, 'Upload images')),
+        h('div', { class: 'dashboard-previews' }, previewLink('/', 'Preview homepage'), previewLink('/gallery', 'Preview gallery'), previewLink('/products', 'Preview catalogue'))),
       h('section', { class: 'card' }, h('h2', {}, 'Common tasks'), h('p', { class: 'help' }, 'Jump straight to the things you change most.'),
         h('div', { class: 'quick' },
-          [['products', 'Manage products', 'Supplied photos, benefits, stock and prices'], ['offerings', 'Offering labels & search terms', 'CCTV, Internet and Solar'], ['hero', 'Edit the slideshow', 'Company introduction, then CCTV, Internet and Solar'], ['services', 'Installation & support', 'Service cards, supplied icons and hero copy'], ['solutions', 'Solution guides', 'CCTV viewing, Internet options and solar operation'], ['brand', 'Logo, tagline & green theme', 'Your public website identity'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
+          [['gallery', 'Manage gallery', 'Pictures, categories, captions and display order'], ['hero', 'Slideshow & navigation icons', 'Circular logo, introduction, supplied icons and playback'], ['products', 'Manage products', 'Supplied photos, benefits, stock and prices'], ['services', 'Installation & support', 'Service cards, supplied green CCTV icons and hero copy'], ['solutions', 'Solution guides', 'CCTV viewing, Internet options including Starlink, and solar operation'], ['offerings', 'Offering labels & search terms', 'Category labels and retained search terms, not duplicate public lists'], ['brand', 'Header logo, tagline & green theme', 'Header branding is separate from the first-slide logo'], ['contact', 'Contact details & footer map', 'Phone, WhatsApp, email and location']]
             .map(([id, t, d]) => h('button', { type: 'button', onclick: () => go(id) }, h('strong', {}, t), h('span', {}, d))))),
       s.storage === 'files' ? h('section', { class: 'card' }, h('h2', {}, 'Storage note'), h('p', { class: 'help' }, 'This copy is saving to local files. On Railway, add a PostgreSQL database so changes, messages and images survive redeploys (see README).')) : null);
   }
