@@ -250,7 +250,7 @@
           { key: 'slideshow.logoImage', label: 'First-slide logo', type: 'image', help: 'Separate from the header logo. Displayed without a square frame.' },
         { key: 'hero.primaryCta', label: 'Main button text', help: 'Scrolls to the contact form.' },
        ] },
-       { title: 'Offering navigation icons', fields: ['cctv', 'internet', 'solar'].map((id) => ({ key: `navigationImages.${id}`, label: `${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)} navigation icon`, type: 'image' })) },
+        { title: 'Offering icons', help: 'These icons appear in the top navigation, homepage product cards, catalogue filters and category headings.', fields: ['cctv', 'internet', 'solar'].map((id) => ({ key: `navigationImages.${id}`, label: `${id === 'cctv' ? 'CCTV' : id[0].toUpperCase() + id.slice(1)} icon`, type: 'image' })) },
       { title: 'Slideshow playback', help: 'Slides crossfade over 3 seconds, with a default interval of 6 seconds. Visitors can use dots, swipes or arrow keys. Hover and keyboard focus pause autoplay; reduced-motion visitors start paused.', fields: [
         { key: 'slideshow.autoplay', label: 'Rotate slides automatically', type: 'bool' },
         { key: 'slideshow.interval', label: 'Time between transitions', type: 'select', options: ['3', '5', '6', '7', '10', '15'].map((n) => ({ value: n, label: `${n} seconds${n === '6' ? ' (default)' : ''}` })) },
